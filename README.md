@@ -15,7 +15,9 @@ HexForge AI 提供完整的 HTTP 服务端、MCP 客户端与工具包装器，�
 ## 快速开始
 
 ```powershell
-cd F:\DSH\工作\hexforge
+git clone https://github.com/LJW-123555/hexforge-ai.git
+cd hexforge-ai
+python -m pip install -e .
 python -m hexforge catalog --tools --limit 10
 python -m hexforge show nmap_scan
 python -m hexforge show /api/command
