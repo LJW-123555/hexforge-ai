@@ -1,0 +1,5754 @@
+{
+  "project": "HexForge AI",
+  "version": "1.0.0",
+  "generated_at": "2026-12-15T08:00:15Z",
+  "counts": {
+    "mcp_tool_definitions": 151,
+    "mcp_tool_unique_names": 150,
+    "http_routes": 156,
+    "server_classes": 44,
+    "server_functions": 177,
+    "mcp_classes": 3,
+    "mcp_functions": 3,
+    "server_all_functions": 448,
+    "server_all_classes": 44,
+    "mcp_all_functions": 160,
+    "mcp_all_classes": 3
+  },
+  "method_counts": {
+    "GET": 16,
+    "POST": 139,
+    "DELETE": 1,
+    "PUT": 0,
+    "PATCH": 0
+  },
+  "mcp_tools": [
+    {
+      "name": "nmap_scan",
+      "signature": "def nmap_scan(target: str, scan_type: str = \"-sV\", ports: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute an enhanced Nmap scan against a target with real-time logging.",
+      "line_start": 283,
+      "line_end": 324,
+      "http_method": "POST",
+      "endpoint": "/api/tools/nmap",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/nmap"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/001_nmap_scan.py"
+    },
+    {
+      "name": "gobuster_scan",
+      "signature": "def gobuster_scan(url: str, mode: str = \"dir\", wordlist: str = \"/usr/share/wordlists/dirb/common.txt\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Gobuster to find directories, DNS subdomains, or virtual hosts with enhanced logging.",
+      "line_start": 326,
+      "line_end": 368,
+      "http_method": "POST",
+      "endpoint": "/api/tools/gobuster",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/gobuster"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/002_gobuster_scan.py"
+    },
+    {
+      "name": "nuclei_scan",
+      "signature": "def nuclei_scan(target: str, severity: str = \"\", tags: str = \"\", template: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Nuclei vulnerability scanner with enhanced logging and real-time progress.",
+      "line_start": 370,
+      "line_end": 415,
+      "http_method": "POST",
+      "endpoint": "/api/tools/nuclei",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/nuclei"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/003_nuclei_scan.py"
+    },
+    {
+      "name": "prowler_scan",
+      "signature": "def prowler_scan(provider: str = \"aws\", profile: str = \"default\", region: str = \"\", checks: str = \"\", output_dir: str = \"/tmp/prowler_output\", output_format: str = \"json\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Prowler for comprehensive cloud security assessment.",
+      "line_start": 421,
+      "line_end": 453,
+      "http_method": "POST",
+      "endpoint": "/api/tools/prowler",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/prowler"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/004_prowler_scan.py"
+    },
+    {
+      "name": "trivy_scan",
+      "signature": "def trivy_scan(scan_type: str = \"image\", target: str = \"\", output_format: str = \"json\", severity: str = \"\", output_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Trivy for container and filesystem vulnerability scanning.",
+      "line_start": 455,
+      "line_end": 485,
+      "http_method": "POST",
+      "endpoint": "/api/tools/trivy",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/trivy"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/005_trivy_scan.py"
+    },
+    {
+      "name": "scout_suite_assessment",
+      "signature": "def scout_suite_assessment(provider: str = \"aws\", profile: str = \"default\",",
+      "description": "Execute Scout Suite for multi-cloud security assessment.",
+      "line_start": 491,
+      "line_end": 523,
+      "http_method": "POST",
+      "endpoint": "/api/tools/scout-suite",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/scout-suite"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/006_scout_suite_assessment.py"
+    },
+    {
+      "name": "cloudmapper_analysis",
+      "signature": "def cloudmapper_analysis(action: str = \"collect\", account: str = \"\",",
+      "description": "Execute CloudMapper for AWS network visualization and security analysis.",
+      "line_start": 525,
+      "line_end": 552,
+      "http_method": "POST",
+      "endpoint": "/api/tools/cloudmapper",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/cloudmapper"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/007_cloudmapper_analysis.py"
+    },
+    {
+      "name": "pacu_exploitation",
+      "signature": "def pacu_exploitation(session_name: str = \"hexforge_session\", modules: str = \"\",",
+      "description": "Execute Pacu for AWS exploitation framework.",
+      "line_start": 554,
+      "line_end": 584,
+      "http_method": "POST",
+      "endpoint": "/api/tools/pacu",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/pacu"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/008_pacu_exploitation.py"
+    },
+    {
+      "name": "kube_hunter_scan",
+      "signature": "def kube_hunter_scan(target: str = \"\", remote: str = \"\", cidr: str = \"\",",
+      "description": "Execute kube-hunter for Kubernetes penetration testing.",
+      "line_start": 586,
+      "line_end": 620,
+      "http_method": "POST",
+      "endpoint": "/api/tools/kube-hunter",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/kube-hunter"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/009_kube_hunter_scan.py"
+    },
+    {
+      "name": "kube_bench_cis",
+      "signature": "def kube_bench_cis(targets: str = \"\", version: str = \"\", config_dir: str = \"\",",
+      "description": "Execute kube-bench for CIS Kubernetes benchmark checks.",
+      "line_start": 622,
+      "line_end": 651,
+      "http_method": "POST",
+      "endpoint": "/api/tools/kube-bench",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/kube-bench"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/010_kube_bench_cis.py"
+    },
+    {
+      "name": "docker_bench_security_scan",
+      "signature": "def docker_bench_security_scan(checks: str = \"\", exclude: str = \"\",",
+      "description": "Execute Docker Bench for Security for Docker security assessment.",
+      "line_start": 653,
+      "line_end": 681,
+      "http_method": "POST",
+      "endpoint": "/api/tools/docker-bench-security",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/docker-bench-security"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/011_docker_bench_security_scan.py"
+    },
+    {
+      "name": "clair_vulnerability_scan",
+      "signature": "def clair_vulnerability_scan(image: str, config: str = \"/etc/clair/config.yaml\",",
+      "description": "Execute Clair for container vulnerability analysis.",
+      "line_start": 683,
+      "line_end": 710,
+      "http_method": "POST",
+      "endpoint": "/api/tools/clair",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/clair"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/012_clair_vulnerability_scan.py"
+    },
+    {
+      "name": "falco_runtime_monitoring",
+      "signature": "def falco_runtime_monitoring(config_file: str = \"/etc/falco/falco.yaml\",",
+      "description": "Execute Falco for runtime security monitoring.",
+      "line_start": 712,
+      "line_end": 742,
+      "http_method": "POST",
+      "endpoint": "/api/tools/falco",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/falco"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/013_falco_runtime_monitoring.py"
+    },
+    {
+      "name": "checkov_iac_scan",
+      "signature": "def checkov_iac_scan(directory: str = \".\", framework: str = \"\", check: str = \"\",",
+      "description": "Execute Checkov for infrastructure as code security scanning.",
+      "line_start": 744,
+      "line_end": 776,
+      "http_method": "POST",
+      "endpoint": "/api/tools/checkov",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/checkov"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/014_checkov_iac_scan.py"
+    },
+    {
+      "name": "terrascan_iac_scan",
+      "signature": "def terrascan_iac_scan(scan_type: str = \"all\", iac_dir: str = \".\",",
+      "description": "Execute Terrascan for infrastructure as code security scanning.",
+      "line_start": 778,
+      "line_end": 810,
+      "http_method": "POST",
+      "endpoint": "/api/tools/terrascan",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/terrascan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/015_terrascan_iac_scan.py"
+    },
+    {
+      "name": "create_file",
+      "signature": "def create_file(filename: str, content: str, binary: bool = False) -> Dict[str, Any]:",
+      "description": "Create a file with specified content on the HexForge server.",
+      "line_start": 816,
+      "line_end": 840,
+      "http_method": "POST",
+      "endpoint": "/api/files/create",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/files/create"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/016_create_file.py"
+    },
+    {
+      "name": "modify_file",
+      "signature": "def modify_file(filename: str, content: str, append: bool = False) -> Dict[str, Any]:",
+      "description": "Modify an existing file on the HexForge server.",
+      "line_start": 842,
+      "line_end": 866,
+      "http_method": "POST",
+      "endpoint": "/api/files/modify",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/files/modify"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/017_modify_file.py"
+    },
+    {
+      "name": "delete_file",
+      "signature": "def delete_file(filename: str) -> Dict[str, Any]:",
+      "description": "Delete a file or directory on the HexForge server.",
+      "line_start": 868,
+      "line_end": 888,
+      "http_method": "POST",
+      "endpoint": "/api/files/delete",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/files/delete"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/018_delete_file.py"
+    },
+    {
+      "name": "list_files",
+      "signature": "def list_files(directory: str = \".\") -> Dict[str, Any]:",
+      "description": "List files in a directory on the HexForge server.",
+      "line_start": 890,
+      "line_end": 908,
+      "http_method": "GET",
+      "endpoint": "/api/files/list",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/files/list"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/019_list_files.py"
+    },
+    {
+      "name": "generate_payload",
+      "signature": "def generate_payload(payload_type: str = \"buffer\", size: int = 1024, pattern: str = \"A\", filename: str = \"\") -> Dict[str, Any]:",
+      "description": "Generate large payloads for testing and exploitation.",
+      "line_start": 910,
+      "line_end": 938,
+      "http_method": "POST",
+      "endpoint": "/api/payloads/generate",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/payloads/generate"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/020_generate_payload.py"
+    },
+    {
+      "name": "install_python_package",
+      "signature": "def install_python_package(package: str, env_name: str = \"default\") -> Dict[str, Any]:",
+      "description": "Install a Python package in a virtual environment on the HexForge server.",
+      "line_start": 944,
+      "line_end": 966,
+      "http_method": "POST",
+      "endpoint": "/api/python/install",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/python/install"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/021_install_python_package.py"
+    },
+    {
+      "name": "execute_python_script",
+      "signature": "def execute_python_script(script: str, env_name: str = \"default\", filename: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute a Python script in a virtual environment on the HexForge server.",
+      "line_start": 968,
+      "line_end": 994,
+      "http_method": "POST",
+      "endpoint": "/api/python/execute",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/python/execute"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/022_execute_python_script.py"
+    },
+    {
+      "name": "dirb_scan",
+      "signature": "def dirb_scan(url: str, wordlist: str = \"/usr/share/wordlists/dirb/common.txt\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Dirb for directory brute forcing with enhanced logging.",
+      "line_start": 1000,
+      "line_end": 1024,
+      "http_method": "POST",
+      "endpoint": "/api/tools/dirb",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/dirb"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/023_dirb_scan.py"
+    },
+    {
+      "name": "nikto_scan",
+      "signature": "def nikto_scan(target: str, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Nikto web vulnerability scanner with enhanced logging.",
+      "line_start": 1026,
+      "line_end": 1048,
+      "http_method": "POST",
+      "endpoint": "/api/tools/nikto",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/nikto"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/024_nikto_scan.py"
+    },
+    {
+      "name": "sqlmap_scan",
+      "signature": "def sqlmap_scan(url: str, data: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute SQLMap for SQL injection testing with enhanced logging.",
+      "line_start": 1050,
+      "line_end": 1074,
+      "http_method": "POST",
+      "endpoint": "/api/tools/sqlmap",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/sqlmap"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/025_sqlmap_scan.py"
+    },
+    {
+      "name": "metasploit_run",
+      "signature": "def metasploit_run(module: str, options: Dict[str, Any] = {}) -> Dict[str, Any]:",
+      "description": "Execute a Metasploit module with enhanced logging.",
+      "line_start": 1076,
+      "line_end": 1098,
+      "http_method": "POST",
+      "endpoint": "/api/tools/metasploit",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/metasploit"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/026_metasploit_run.py"
+    },
+    {
+      "name": "hydra_attack",
+      "signature": "def hydra_attack(",
+      "description": "Execute Hydra for password brute forcing with enhanced logging.",
+      "line_start": 1100,
+      "line_end": 1140,
+      "http_method": "POST",
+      "endpoint": "/api/tools/hydra",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/hydra"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/027_hydra_attack.py"
+    },
+    {
+      "name": "john_crack",
+      "signature": "def john_crack(",
+      "description": "Execute John the Ripper for password cracking with enhanced logging.",
+      "line_start": 1142,
+      "line_end": 1173,
+      "http_method": "POST",
+      "endpoint": "/api/tools/john",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/john"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/028_john_crack.py"
+    },
+    {
+      "name": "wpscan_analyze",
+      "signature": "def wpscan_analyze(url: str, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute WPScan for WordPress vulnerability scanning with enhanced logging.",
+      "line_start": 1175,
+      "line_end": 1197,
+      "http_method": "POST",
+      "endpoint": "/api/tools/wpscan",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/wpscan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/029_wpscan_analyze.py"
+    },
+    {
+      "name": "enum4linux_scan",
+      "signature": "def enum4linux_scan(target: str, additional_args: str = \"-a\") -> Dict[str, Any]:",
+      "description": "Execute Enum4linux for SMB enumeration with enhanced logging.",
+      "line_start": 1199,
+      "line_end": 1221,
+      "http_method": "POST",
+      "endpoint": "/api/tools/enum4linux",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/enum4linux"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/030_enum4linux_scan.py"
+    },
+    {
+      "name": "ffuf_scan",
+      "signature": "def ffuf_scan(url: str, wordlist: str = \"/usr/share/wordlists/dirb/common.txt\", mode: str = \"directory\", match_codes: str = \"200,204,301,302,307,401,403\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute FFuf for web fuzzing with enhanced logging.",
+      "line_start": 1223,
+      "line_end": 1251,
+      "http_method": "POST",
+      "endpoint": "/api/tools/ffuf",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/ffuf"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/031_ffuf_scan.py"
+    },
+    {
+      "name": "netexec_scan",
+      "signature": "def netexec_scan(target: str, protocol: str = \"smb\", username: str = \"\", password: str = \"\", hash_value: str = \"\", module: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute NetExec (formerly CrackMapExec) for network enumeration with enhanced logging.",
+      "line_start": 1253,
+      "line_end": 1285,
+      "http_method": "POST",
+      "endpoint": "/api/tools/netexec",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/netexec"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/032_netexec_scan.py"
+    },
+    {
+      "name": "amass_scan",
+      "signature": "def amass_scan(domain: str, mode: str = \"enum\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Amass for subdomain enumeration with enhanced logging.",
+      "line_start": 1287,
+      "line_end": 1311,
+      "http_method": "POST",
+      "endpoint": "/api/tools/amass",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/amass"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/033_amass_scan.py"
+    },
+    {
+      "name": "hashcat_crack",
+      "signature": "def hashcat_crack(hash_file: str, hash_type: str, attack_mode: str = \"0\", wordlist: str = \"/usr/share/wordlists/rockyou.txt\", mask: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Hashcat for advanced password cracking with enhanced logging.",
+      "line_start": 1313,
+      "line_end": 1343,
+      "http_method": "POST",
+      "endpoint": "/api/tools/hashcat",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/hashcat"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/034_hashcat_crack.py"
+    },
+    {
+      "name": "subfinder_scan",
+      "signature": "def subfinder_scan(domain: str, silent: bool = True, all_sources: bool = False, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Subfinder for passive subdomain enumeration with enhanced logging.",
+      "line_start": 1345,
+      "line_end": 1371,
+      "http_method": "POST",
+      "endpoint": "/api/tools/subfinder",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/subfinder"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/035_subfinder_scan.py"
+    },
+    {
+      "name": "smbmap_scan",
+      "signature": "def smbmap_scan(target: str, username: str = \"\", password: str = \"\", domain: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute SMBMap for SMB share enumeration with enhanced logging.",
+      "line_start": 1373,
+      "line_end": 1401,
+      "http_method": "POST",
+      "endpoint": "/api/tools/smbmap",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/smbmap"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/036_smbmap_scan.py"
+    },
+    {
+      "name": "rustscan_fast_scan",
+      "signature": "def rustscan_fast_scan(target: str, ports: str = \"\", ulimit: int = 5000,",
+      "description": "Execute Rustscan for ultra-fast port scanning with enhanced logging.",
+      "line_start": 1407,
+      "line_end": 1441,
+      "http_method": "POST",
+      "endpoint": "/api/tools/rustscan",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/rustscan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/037_rustscan_fast_scan.py"
+    },
+    {
+      "name": "masscan_high_speed",
+      "signature": "def masscan_high_speed(target: str, ports: str = \"1-65535\", rate: int = 1000,",
+      "description": "Execute Masscan for high-speed Internet-scale port scanning with intelligent rate limiting.",
+      "line_start": 1443,
+      "line_end": 1479,
+      "http_method": "POST",
+      "endpoint": "/api/tools/masscan",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/masscan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/038_masscan_high_speed.py"
+    },
+    {
+      "name": "nmap_advanced_scan",
+      "signature": "def nmap_advanced_scan(target: str, scan_type: str = \"-sS\", ports: str = \"\",",
+      "description": "Execute advanced Nmap scans with custom NSE scripts and optimized timing.",
+      "line_start": 1481,
+      "line_end": 1522,
+      "http_method": "POST",
+      "endpoint": "/api/tools/nmap-advanced",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/nmap-advanced"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/039_nmap_advanced_scan.py"
+    },
+    {
+      "name": "autorecon_comprehensive",
+      "signature": "def autorecon_comprehensive(target: str, output_dir: str = \"/tmp/autorecon\",",
+      "description": "Execute AutoRecon for comprehensive automated reconnaissance.",
+      "line_start": 1524,
+      "line_end": 1559,
+      "http_method": "POST",
+      "endpoint": "/api/tools/autorecon",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/autorecon"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/040_autorecon_comprehensive.py"
+    },
+    {
+      "name": "enum4linux_ng_advanced",
+      "signature": "def enum4linux_ng_advanced(target: str, username: str = \"\", password: str = \"\",",
+      "description": "Execute Enum4linux-ng for advanced SMB enumeration with enhanced logging.",
+      "line_start": 1561,
+      "line_end": 1600,
+      "http_method": "POST",
+      "endpoint": "/api/tools/enum4linux-ng",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/enum4linux-ng"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/041_enum4linux_ng_advanced.py"
+    },
+    {
+      "name": "rpcclient_enumeration",
+      "signature": "def rpcclient_enumeration(target: str, username: str = \"\", password: str = \"\",",
+      "description": "Execute rpcclient for RPC enumeration with enhanced logging.",
+      "line_start": 1602,
+      "line_end": 1634,
+      "http_method": "POST",
+      "endpoint": "/api/tools/rpcclient",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/rpcclient"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/042_rpcclient_enumeration.py"
+    },
+    {
+      "name": "nbtscan_netbios",
+      "signature": "def nbtscan_netbios(target: str, verbose: bool = False, timeout: int = 2,",
+      "description": "Execute nbtscan for NetBIOS name scanning with enhanced logging.",
+      "line_start": 1636,
+      "line_end": 1663,
+      "http_method": "POST",
+      "endpoint": "/api/tools/nbtscan",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/nbtscan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/043_nbtscan_netbios.py"
+    },
+    {
+      "name": "arp_scan_discovery",
+      "signature": "def arp_scan_discovery(target: str = \"\", interface: str = \"\", local_network: bool = False,",
+      "description": "Execute arp-scan for network discovery with enhanced logging.",
+      "line_start": 1665,
+      "line_end": 1696,
+      "http_method": "POST",
+      "endpoint": "/api/tools/arp-scan",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/arp-scan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/044_arp_scan_discovery.py"
+    },
+    {
+      "name": "responder_credential_harvest",
+      "signature": "def responder_credential_harvest(interface: str = \"eth0\", analyze: bool = False,",
+      "description": "Execute Responder for credential harvesting with enhanced logging.",
+      "line_start": 1698,
+      "line_end": 1733,
+      "http_method": "POST",
+      "endpoint": "/api/tools/responder",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/responder"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/045_responder_credential_harvest.py"
+    },
+    {
+      "name": "volatility_analyze",
+      "signature": "def volatility_analyze(memory_file: str, plugin: str, profile: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Volatility for memory forensics analysis with enhanced logging.",
+      "line_start": 1735,
+      "line_end": 1761,
+      "http_method": "POST",
+      "endpoint": "/api/tools/volatility",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/volatility"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/046_volatility_analyze.py"
+    },
+    {
+      "name": "msfvenom_generate",
+      "signature": "def msfvenom_generate(payload: str, format_type: str = \"\", output_file: str = \"\", encoder: str = \"\", iterations: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute MSFVenom for payload generation with enhanced logging.",
+      "line_start": 1763,
+      "line_end": 1793,
+      "http_method": "POST",
+      "endpoint": "/api/tools/msfvenom",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/msfvenom"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/047_msfvenom_generate.py"
+    },
+    {
+      "name": "gdb_analyze",
+      "signature": "def gdb_analyze(binary: str, commands: str = \"\", script_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute GDB for binary analysis and debugging with enhanced logging.",
+      "line_start": 1799,
+      "line_end": 1825,
+      "http_method": "POST",
+      "endpoint": "/api/tools/gdb",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/gdb"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/048_gdb_analyze.py"
+    },
+    {
+      "name": "radare2_analyze",
+      "signature": "def radare2_analyze(binary: str, commands: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Radare2 for binary analysis and reverse engineering with enhanced logging.",
+      "line_start": 1827,
+      "line_end": 1851,
+      "http_method": "POST",
+      "endpoint": "/api/tools/radare2",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/radare2"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/049_radare2_analyze.py"
+    },
+    {
+      "name": "binwalk_analyze",
+      "signature": "def binwalk_analyze(file_path: str, extract: bool = False, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Binwalk for firmware and file analysis with enhanced logging.",
+      "line_start": 1853,
+      "line_end": 1877,
+      "http_method": "POST",
+      "endpoint": "/api/tools/binwalk",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/binwalk"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/050_binwalk_analyze.py"
+    },
+    {
+      "name": "ropgadget_search",
+      "signature": "def ropgadget_search(binary: str, gadget_type: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Search for ROP gadgets in a binary using ROPgadget with enhanced logging.",
+      "line_start": 1879,
+      "line_end": 1903,
+      "http_method": "POST",
+      "endpoint": "/api/tools/ropgadget",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/ropgadget"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/051_ropgadget_search.py"
+    },
+    {
+      "name": "checksec_analyze",
+      "signature": "def checksec_analyze(binary: str) -> Dict[str, Any]:",
+      "description": "Check security features of a binary with enhanced logging.",
+      "line_start": 1905,
+      "line_end": 1925,
+      "http_method": "POST",
+      "endpoint": "/api/tools/checksec",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/checksec"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/052_checksec_analyze.py"
+    },
+    {
+      "name": "xxd_hexdump",
+      "signature": "def xxd_hexdump(file_path: str, offset: str = \"0\", length: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Create a hex dump of a file using xxd with enhanced logging.",
+      "line_start": 1927,
+      "line_end": 1953,
+      "http_method": "POST",
+      "endpoint": "/api/tools/xxd",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/xxd"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/053_xxd_hexdump.py"
+    },
+    {
+      "name": "strings_extract",
+      "signature": "def strings_extract(file_path: str, min_len: int = 4, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Extract strings from a binary file with enhanced logging.",
+      "line_start": 1955,
+      "line_end": 1979,
+      "http_method": "POST",
+      "endpoint": "/api/tools/strings",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/strings"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/054_strings_extract.py"
+    },
+    {
+      "name": "objdump_analyze",
+      "signature": "def objdump_analyze(binary: str, disassemble: bool = True, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Analyze a binary using objdump with enhanced logging.",
+      "line_start": 1981,
+      "line_end": 2005,
+      "http_method": "POST",
+      "endpoint": "/api/tools/objdump",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/objdump"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/055_objdump_analyze.py"
+    },
+    {
+      "name": "ghidra_analysis",
+      "signature": "def ghidra_analysis(binary: str, project_name: str = \"hexforge_analysis\",",
+      "description": "Execute Ghidra for advanced binary analysis and reverse engineering.",
+      "line_start": 2011,
+      "line_end": 2043,
+      "http_method": "POST",
+      "endpoint": "/api/tools/ghidra",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/ghidra"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/056_ghidra_analysis.py"
+    },
+    {
+      "name": "pwntools_exploit",
+      "signature": "def pwntools_exploit(script_content: str = \"\", target_binary: str = \"\",",
+      "description": "Execute Pwntools for exploit development and automation.",
+      "line_start": 2045,
+      "line_end": 2077,
+      "http_method": "POST",
+      "endpoint": "/api/tools/pwntools",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/pwntools"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/057_pwntools_exploit.py"
+    },
+    {
+      "name": "one_gadget_search",
+      "signature": "def one_gadget_search(libc_path: str, level: int = 1, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute one_gadget to find one-shot RCE gadgets in libc.",
+      "line_start": 2079,
+      "line_end": 2103,
+      "http_method": "POST",
+      "endpoint": "/api/tools/one-gadget",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/one-gadget"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/058_one_gadget_search.py"
+    },
+    {
+      "name": "libc_database_lookup",
+      "signature": "def libc_database_lookup(action: str = \"find\", symbols: str = \"\",",
+      "description": "Execute libc-database for libc identification and offset lookup.",
+      "line_start": 2105,
+      "line_end": 2132,
+      "http_method": "POST",
+      "endpoint": "/api/tools/libc-database",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/libc-database"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/059_libc_database_lookup.py"
+    },
+    {
+      "name": "gdb_peda_debug",
+      "signature": "def gdb_peda_debug(binary: str = \"\", commands: str = \"\", attach_pid: int = 0,",
+      "description": "Execute GDB with PEDA for enhanced debugging and exploitation.",
+      "line_start": 2134,
+      "line_end": 2163,
+      "http_method": "POST",
+      "endpoint": "/api/tools/gdb-peda",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/gdb-peda"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/060_gdb_peda_debug.py"
+    },
+    {
+      "name": "angr_symbolic_execution",
+      "signature": "def angr_symbolic_execution(binary: str, script_content: str = \"\",",
+      "description": "Execute angr for symbolic execution and binary analysis.",
+      "line_start": 2165,
+      "line_end": 2197,
+      "http_method": "POST",
+      "endpoint": "/api/tools/angr",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/angr"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/061_angr_symbolic_execution.py"
+    },
+    {
+      "name": "ropper_gadget_search",
+      "signature": "def ropper_gadget_search(binary: str, gadget_type: str = \"rop\", quality: int = 1,",
+      "description": "Execute ropper for advanced ROP/JOP gadget searching.",
+      "line_start": 2199,
+      "line_end": 2231,
+      "http_method": "POST",
+      "endpoint": "/api/tools/ropper",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/ropper"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/062_ropper_gadget_search.py"
+    },
+    {
+      "name": "pwninit_setup",
+      "signature": "def pwninit_setup(binary: str, libc: str = \"\", ld: str = \"\",",
+      "description": "Execute pwninit for CTF binary exploitation setup.",
+      "line_start": 2233,
+      "line_end": 2262,
+      "http_method": "POST",
+      "endpoint": "/api/tools/pwninit",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/pwninit"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/063_pwninit_setup.py"
+    },
+    {
+      "name": "feroxbuster_scan",
+      "signature": "def feroxbuster_scan(url: str, wordlist: str = \"/usr/share/wordlists/dirb/common.txt\", threads: int = 10, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Feroxbuster for recursive content discovery with enhanced logging.",
+      "line_start": 2264,
+      "line_end": 2290,
+      "http_method": "POST",
+      "endpoint": "/api/tools/feroxbuster",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/feroxbuster"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/064_feroxbuster_scan.py"
+    },
+    {
+      "name": "dotdotpwn_scan",
+      "signature": "def dotdotpwn_scan(target: str, module: str = \"http\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute DotDotPwn for directory traversal testing with enhanced logging.",
+      "line_start": 2292,
+      "line_end": 2316,
+      "http_method": "POST",
+      "endpoint": "/api/tools/dotdotpwn",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/dotdotpwn"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/065_dotdotpwn_scan.py"
+    },
+    {
+      "name": "xsser_scan",
+      "signature": "def xsser_scan(url: str, params: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute XSSer for XSS vulnerability testing with enhanced logging.",
+      "line_start": 2318,
+      "line_end": 2342,
+      "http_method": "POST",
+      "endpoint": "/api/tools/xsser",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/xsser"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/066_xsser_scan.py"
+    },
+    {
+      "name": "wfuzz_scan",
+      "signature": "def wfuzz_scan(url: str, wordlist: str = \"/usr/share/wordlists/dirb/common.txt\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Wfuzz for web application fuzzing with enhanced logging.",
+      "line_start": 2344,
+      "line_end": 2368,
+      "http_method": "POST",
+      "endpoint": "/api/tools/wfuzz",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/wfuzz"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/067_wfuzz_scan.py"
+    },
+    {
+      "name": "dirsearch_scan",
+      "signature": "def dirsearch_scan(url: str, extensions: str = \"php,html,js,txt,xml,json\",",
+      "description": "Execute Dirsearch for advanced directory and file discovery with enhanced logging.",
+      "line_start": 2374,
+      "line_end": 2406,
+      "http_method": "POST",
+      "endpoint": "/api/tools/dirsearch",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/dirsearch"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/068_dirsearch_scan.py"
+    },
+    {
+      "name": "katana_crawl",
+      "signature": "def katana_crawl(url: str, depth: int = 3, js_crawl: bool = True,",
+      "description": "Execute Katana for next-generation crawling and spidering with enhanced logging.",
+      "line_start": 2408,
+      "line_end": 2440,
+      "http_method": "POST",
+      "endpoint": "/api/tools/katana",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/katana"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/069_katana_crawl.py"
+    },
+    {
+      "name": "gau_discovery",
+      "signature": "def gau_discovery(domain: str, providers: str = \"wayback,commoncrawl,otx,urlscan\",",
+      "description": "Execute Gau (Get All URLs) for URL discovery from multiple sources with enhanced logging.",
+      "line_start": 2442,
+      "line_end": 2472,
+      "http_method": "POST",
+      "endpoint": "/api/tools/gau",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/gau"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/070_gau_discovery.py"
+    },
+    {
+      "name": "waybackurls_discovery",
+      "signature": "def waybackurls_discovery(domain: str, get_versions: bool = False,",
+      "description": "Execute Waybackurls for historical URL discovery with enhanced logging.",
+      "line_start": 2474,
+      "line_end": 2501,
+      "http_method": "POST",
+      "endpoint": "/api/tools/waybackurls",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/waybackurls"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/071_waybackurls_discovery.py"
+    },
+    {
+      "name": "arjun_parameter_discovery",
+      "signature": "def arjun_parameter_discovery(url: str, method: str = \"GET\", wordlist: str = \"\",",
+      "description": "Execute Arjun for HTTP parameter discovery with enhanced logging.",
+      "line_start": 2503,
+      "line_end": 2537,
+      "http_method": "POST",
+      "endpoint": "/api/tools/arjun",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/arjun"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/072_arjun_parameter_discovery.py"
+    },
+    {
+      "name": "paramspider_mining",
+      "signature": "def paramspider_mining(domain: str, level: int = 2,",
+      "description": "Execute ParamSpider for parameter mining from web archives with enhanced logging.",
+      "line_start": 2539,
+      "line_end": 2569,
+      "http_method": "POST",
+      "endpoint": "/api/tools/paramspider",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/paramspider"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/073_paramspider_mining.py"
+    },
+    {
+      "name": "x8_parameter_discovery",
+      "signature": "def x8_parameter_discovery(url: str, wordlist: str = \"/usr/share/wordlists/x8/params.txt\",",
+      "description": "Execute x8 for hidden parameter discovery with enhanced logging.",
+      "line_start": 2571,
+      "line_end": 2603,
+      "http_method": "POST",
+      "endpoint": "/api/tools/x8",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/x8"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/074_x8_parameter_discovery.py"
+    },
+    {
+      "name": "jaeles_vulnerability_scan",
+      "signature": "def jaeles_vulnerability_scan(url: str, signatures: str = \"\", config: str = \"\",",
+      "description": "Execute Jaeles for advanced vulnerability scanning with custom signatures.",
+      "line_start": 2605,
+      "line_end": 2637,
+      "http_method": "POST",
+      "endpoint": "/api/tools/jaeles",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/jaeles"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/075_jaeles_vulnerability_scan.py"
+    },
+    {
+      "name": "dalfox_xss_scan",
+      "signature": "def dalfox_xss_scan(url: str, pipe_mode: bool = False, blind: bool = False,",
+      "description": "Execute Dalfox for advanced XSS vulnerability scanning with enhanced logging.",
+      "line_start": 2639,
+      "line_end": 2673,
+      "http_method": "POST",
+      "endpoint": "/api/tools/dalfox",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/dalfox"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/076_dalfox_xss_scan.py"
+    },
+    {
+      "name": "httpx_probe",
+      "signature": "def httpx_probe(target: str, probe: bool = True, tech_detect: bool = False,",
+      "description": "Execute httpx for fast HTTP probing and technology detection.",
+      "line_start": 2675,
+      "line_end": 2714,
+      "http_method": "POST",
+      "endpoint": "/api/tools/httpx",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/httpx"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/077_httpx_probe.py"
+    },
+    {
+      "name": "anew_data_processing",
+      "signature": "def anew_data_processing(input_data: str, output_file: str = \"\",",
+      "description": "Execute anew for appending new lines to files (useful for data processing).",
+      "line_start": 2716,
+      "line_end": 2741,
+      "http_method": "POST",
+      "endpoint": "/api/tools/anew",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/anew"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/078_anew_data_processing.py"
+    },
+    {
+      "name": "qsreplace_parameter_replacement",
+      "signature": "def qsreplace_parameter_replacement(urls: str, replacement: str = \"FUZZ\",",
+      "description": "Execute qsreplace for query string parameter replacement.",
+      "line_start": 2743,
+      "line_end": 2768,
+      "http_method": "POST",
+      "endpoint": "/api/tools/qsreplace",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/qsreplace"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/079_qsreplace_parameter_replacement.py"
+    },
+    {
+      "name": "uro_url_filtering",
+      "signature": "def uro_url_filtering(urls: str, whitelist: str = \"\", blacklist: str = \"\",",
+      "description": "Execute uro for filtering out similar URLs.",
+      "line_start": 2770,
+      "line_end": 2797,
+      "http_method": "POST",
+      "endpoint": "/api/tools/uro",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/uro"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/080_uro_url_filtering.py"
+    },
+    {
+      "name": "ai_generate_payload",
+      "signature": "def ai_generate_payload(attack_type: str, complexity: str = \"basic\", technology: str = \"\", url: str = \"\") -> Dict[str, Any]:",
+      "description": "Generate AI-powered contextual payloads for security testing.",
+      "line_start": 2803,
+      "line_end": 2842,
+      "http_method": "POST",
+      "endpoint": "/api/ai/generate_payload",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/ai/generate_payload"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/081_ai_generate_payload.py"
+    },
+    {
+      "name": "ai_test_payload",
+      "signature": "def ai_test_payload(payload: str, target_url: str, method: str = \"GET\") -> Dict[str, Any]:",
+      "description": "Test generated payload against target with AI analysis.",
+      "line_start": 2844,
+      "line_end": 2877,
+      "http_method": "POST",
+      "endpoint": "/api/ai/test_payload",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/ai/test_payload"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/082_ai_test_payload.py"
+    },
+    {
+      "name": "ai_generate_attack_suite",
+      "signature": "def ai_generate_attack_suite(target_url: str, attack_types: str = \"xss,sqli,lfi\") -> Dict[str, Any]:",
+      "description": "Generate comprehensive attack suite with multiple payload types.",
+      "line_start": 2879,
+      "line_end": 2934,
+      "http_method": null,
+      "endpoint": null,
+      "endpoint_calls": [],
+      "source_file": "hexforge/sources/mcp_tools/083_ai_generate_attack_suite.py"
+    },
+    {
+      "name": "api_fuzzer",
+      "signature": "def api_fuzzer(base_url: str, endpoints: str = \"\", methods: str = \"GET,POST,PUT,DELETE\", wordlist: str = \"/usr/share/wordlists/api/api-endpoints.txt\") -> Dict[str, Any]:",
+      "description": "Advanced API endpoint fuzzing with intelligent parameter discovery.",
+      "line_start": 2940,
+      "line_end": 2974,
+      "http_method": "POST",
+      "endpoint": "/api/tools/api_fuzzer",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/api_fuzzer"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/084_api_fuzzer.py"
+    },
+    {
+      "name": "graphql_scanner",
+      "signature": "def graphql_scanner(endpoint: str, introspection: bool = True, query_depth: int = 10, test_mutations: bool = True) -> Dict[str, Any]:",
+      "description": "Advanced GraphQL security scanning and introspection.",
+      "line_start": 2976,
+      "line_end": 3016,
+      "http_method": "POST",
+      "endpoint": "/api/tools/graphql_scanner",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/graphql_scanner"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/085_graphql_scanner.py"
+    },
+    {
+      "name": "jwt_analyzer",
+      "signature": "def jwt_analyzer(jwt_token: str, target_url: str = \"\") -> Dict[str, Any]:",
+      "description": "Advanced JWT token analysis and vulnerability testing.",
+      "line_start": 3018,
+      "line_end": 3055,
+      "http_method": "POST",
+      "endpoint": "/api/tools/jwt_analyzer",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/jwt_analyzer"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/086_jwt_analyzer.py"
+    },
+    {
+      "name": "api_schema_analyzer",
+      "signature": "def api_schema_analyzer(schema_url: str, schema_type: str = \"openapi\") -> Dict[str, Any]:",
+      "description": "Analyze API schemas and identify potential security issues.",
+      "line_start": 3057,
+      "line_end": 3100,
+      "http_method": "POST",
+      "endpoint": "/api/tools/api_schema_analyzer",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/api_schema_analyzer"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/087_api_schema_analyzer.py"
+    },
+    {
+      "name": "comprehensive_api_audit",
+      "signature": "def comprehensive_api_audit(base_url: str, schema_url: str = \"\", jwt_token: str = \"\", graphql_endpoint: str = \"\") -> Dict[str, Any]:",
+      "description": "Comprehensive API security audit combining multiple testing techniques.",
+      "line_start": 3102,
+      "line_end": 3194,
+      "http_method": null,
+      "endpoint": null,
+      "endpoint_calls": [],
+      "source_file": "hexforge/sources/mcp_tools/088_comprehensive_api_audit.py"
+    },
+    {
+      "name": "volatility3_analyze",
+      "signature": "def volatility3_analyze(memory_file: str, plugin: str, output_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Volatility3 for advanced memory forensics with enhanced logging.",
+      "line_start": 3200,
+      "line_end": 3226,
+      "http_method": "POST",
+      "endpoint": "/api/tools/volatility3",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/volatility3"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/089_volatility3_analyze.py"
+    },
+    {
+      "name": "foremost_carving",
+      "signature": "def foremost_carving(input_file: str, output_dir: str = \"/tmp/foremost_output\", file_types: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Foremost for file carving with enhanced logging.",
+      "line_start": 3228,
+      "line_end": 3254,
+      "http_method": "POST",
+      "endpoint": "/api/tools/foremost",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/foremost"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/090_foremost_carving.py"
+    },
+    {
+      "name": "steghide_analysis",
+      "signature": "def steghide_analysis(action: str, cover_file: str, embed_file: str = \"\", passphrase: str = \"\", output_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Steghide for steganography analysis with enhanced logging.",
+      "line_start": 3256,
+      "line_end": 3286,
+      "http_method": "POST",
+      "endpoint": "/api/tools/steghide",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/steghide"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/091_steghide_analysis.py"
+    },
+    {
+      "name": "exiftool_extract",
+      "signature": "def exiftool_extract(file_path: str, output_format: str = \"\", tags: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute ExifTool for metadata extraction with enhanced logging.",
+      "line_start": 3288,
+      "line_end": 3314,
+      "http_method": "POST",
+      "endpoint": "/api/tools/exiftool",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/exiftool"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/092_exiftool_extract.py"
+    },
+    {
+      "name": "hashpump_attack",
+      "signature": "def hashpump_attack(signature: str, data: str, key_length: str, append_data: str, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute HashPump for hash length extension attacks with enhanced logging.",
+      "line_start": 3316,
+      "line_end": 3344,
+      "http_method": "POST",
+      "endpoint": "/api/tools/hashpump",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/hashpump"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/093_hashpump_attack.py"
+    },
+    {
+      "name": "hakrawler_crawl",
+      "signature": "def hakrawler_crawl(url: str, depth: int = 2, forms: bool = True, robots: bool = True, sitemap: bool = True, wayback: bool = False, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Hakrawler for web endpoint discovery with enhanced logging.",
+      "line_start": 3350,
+      "line_end": 3389,
+      "http_method": "POST",
+      "endpoint": "/api/tools/hakrawler",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/hakrawler"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/094_hakrawler_crawl.py"
+    },
+    {
+      "name": "httpx_probe",
+      "signature": "def httpx_probe(targets: str = \"\", target_file: str = \"\", ports: str = \"\", methods: str = \"GET\", status_code: str = \"\", content_length: bool = False, output_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute HTTPx for HTTP probing with enhanced logging.",
+      "line_start": 3391,
+      "line_end": 3425,
+      "http_method": "POST",
+      "endpoint": "/api/tools/httpx",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/httpx"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/095_httpx_probe.py"
+    },
+    {
+      "name": "paramspider_discovery",
+      "signature": "def paramspider_discovery(domain: str, exclude: str = \"\", output_file: str = \"\", level: int = 2, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute ParamSpider for parameter discovery with enhanced logging.",
+      "line_start": 3427,
+      "line_end": 3455,
+      "http_method": "POST",
+      "endpoint": "/api/tools/paramspider",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/paramspider"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/096_paramspider_discovery.py"
+    },
+    {
+      "name": "burpsuite_scan",
+      "signature": "def burpsuite_scan(project_file: str = \"\", config_file: str = \"\", target: str = \"\", headless: bool = False, scan_type: str = \"\", scan_config: str = \"\", output_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Burp Suite with enhanced logging.",
+      "line_start": 3461,
+      "line_end": 3495,
+      "http_method": "POST",
+      "endpoint": "/api/tools/burpsuite",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/burpsuite"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/097_burpsuite_scan.py"
+    },
+    {
+      "name": "zap_scan",
+      "signature": "def zap_scan(target: str = \"\", scan_type: str = \"baseline\", api_key: str = \"\", daemon: bool = False, port: str = \"8090\", host: str = \"0.0.0.0\", format_type: str = \"xml\", output_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute OWASP ZAP with enhanced logging.",
+      "line_start": 3497,
+      "line_end": 3533,
+      "http_method": "POST",
+      "endpoint": "/api/tools/zap",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/zap"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/098_zap_scan.py"
+    },
+    {
+      "name": "arjun_scan",
+      "signature": "def arjun_scan(url: str, method: str = \"GET\", data: str = \"\", headers: str = \"\", timeout: str = \"\", output_file: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute Arjun for parameter discovery with enhanced logging.",
+      "line_start": 3535,
+      "line_end": 3567,
+      "http_method": "POST",
+      "endpoint": "/api/tools/arjun",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/arjun"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/099_arjun_scan.py"
+    },
+    {
+      "name": "wafw00f_scan",
+      "signature": "def wafw00f_scan(target: str, additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute wafw00f to identify and fingerprint WAF products with enhanced logging.",
+      "line_start": 3569,
+      "line_end": 3591,
+      "http_method": "POST",
+      "endpoint": "/api/tools/wafw00f",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/wafw00f"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/100_wafw00f_scan.py"
+    },
+    {
+      "name": "fierce_scan",
+      "signature": "def fierce_scan(domain: str, dns_server: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute fierce for DNS reconnaissance with enhanced logging.",
+      "line_start": 3593,
+      "line_end": 3617,
+      "http_method": "POST",
+      "endpoint": "/api/tools/fierce",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/fierce"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/101_fierce_scan.py"
+    },
+    {
+      "name": "dnsenum_scan",
+      "signature": "def dnsenum_scan(domain: str, dns_server: str = \"\", wordlist: str = \"\", additional_args: str = \"\") -> Dict[str, Any]:",
+      "description": "Execute dnsenum for DNS enumeration with enhanced logging.",
+      "line_start": 3619,
+      "line_end": 3645,
+      "http_method": "POST",
+      "endpoint": "/api/tools/dnsenum",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/dnsenum"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/102_dnsenum_scan.py"
+    },
+    {
+      "name": "autorecon_scan",
+      "signature": "def autorecon_scan(",
+      "description": "Execute AutoRecon for comprehensive target enumeration with full parameter support.",
+      "line_start": 3647,
+      "line_end": 3783,
+      "http_method": "POST",
+      "endpoint": "/api/tools/autorecon",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/autorecon"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/103_autorecon_scan.py"
+    },
+    {
+      "name": "server_health",
+      "signature": "def server_health() -> Dict[str, Any]:",
+      "description": "Check the health status of the HexForge AI server.",
+      "line_start": 3789,
+      "line_end": 3803,
+      "http_method": "GET",
+      "endpoint": "/health",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/health"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/104_server_health.py"
+    },
+    {
+      "name": "get_cache_stats",
+      "signature": "def get_cache_stats() -> Dict[str, Any]:",
+      "description": "Get cache statistics from the HexForge AI server.",
+      "line_start": 3805,
+      "line_end": 3817,
+      "http_method": "GET",
+      "endpoint": "/api/cache/stats",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/cache/stats"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/105_get_cache_stats.py"
+    },
+    {
+      "name": "clear_cache",
+      "signature": "def clear_cache() -> Dict[str, Any]:",
+      "description": "Clear the cache on the HexForge AI server.",
+      "line_start": 3819,
+      "line_end": 3833,
+      "http_method": "POST",
+      "endpoint": "/api/cache/clear",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/cache/clear"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/106_clear_cache.py"
+    },
+    {
+      "name": "get_telemetry",
+      "signature": "def get_telemetry() -> Dict[str, Any]:",
+      "description": "Get system telemetry from the HexForge AI server.",
+      "line_start": 3835,
+      "line_end": 3847,
+      "http_method": "GET",
+      "endpoint": "/api/telemetry",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/telemetry"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/107_get_telemetry.py"
+    },
+    {
+      "name": "list_active_processes",
+      "signature": "def list_active_processes() -> Dict[str, Any]:",
+      "description": "List all active processes on the HexForge AI server.",
+      "line_start": 3853,
+      "line_end": 3867,
+      "http_method": "GET",
+      "endpoint": "/api/processes/list",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/processes/list"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/108_list_active_processes.py"
+    },
+    {
+      "name": "get_process_status",
+      "signature": "def get_process_status(pid: int) -> Dict[str, Any]:",
+      "description": "Get the status of a specific process.",
+      "line_start": 3869,
+      "line_end": 3886,
+      "http_method": "GET",
+      "endpoint": "/api/processes/status/{pid}",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/processes/status/{pid}"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/109_get_process_status.py"
+    },
+    {
+      "name": "terminate_process",
+      "signature": "def terminate_process(pid: int) -> Dict[str, Any]:",
+      "description": "Terminate a specific running process.",
+      "line_start": 3888,
+      "line_end": 3905,
+      "http_method": "POST",
+      "endpoint": "/api/processes/terminate/{pid}",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/processes/terminate/{pid}"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/110_terminate_process.py"
+    },
+    {
+      "name": "pause_process",
+      "signature": "def pause_process(pid: int) -> Dict[str, Any]:",
+      "description": "Pause a specific running process.",
+      "line_start": 3907,
+      "line_end": 3924,
+      "http_method": "POST",
+      "endpoint": "/api/processes/pause/{pid}",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/processes/pause/{pid}"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/111_pause_process.py"
+    },
+    {
+      "name": "resume_process",
+      "signature": "def resume_process(pid: int) -> Dict[str, Any]:",
+      "description": "Resume a paused process.",
+      "line_start": 3926,
+      "line_end": 3943,
+      "http_method": "POST",
+      "endpoint": "/api/processes/resume/{pid}",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/processes/resume/{pid}"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/112_resume_process.py"
+    },
+    {
+      "name": "get_process_dashboard",
+      "signature": "def get_process_dashboard() -> Dict[str, Any]:",
+      "description": "Get enhanced process dashboard with visual status indicators.",
+      "line_start": 3945,
+      "line_end": 3966,
+      "http_method": "GET",
+      "endpoint": "/api/processes/dashboard",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/processes/dashboard"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/113_get_process_dashboard.py"
+    },
+    {
+      "name": "execute_command",
+      "signature": "def execute_command(command: str, use_cache: bool = True) -> Dict[str, Any]:",
+      "description": "Execute an arbitrary command on the HexForge AI server with enhanced logging.",
+      "line_start": 3968,
+      "line_end": 4006,
+      "http_method": "POST",
+      "endpoint": "/api/command",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/command"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/114_execute_command.py"
+    },
+    {
+      "name": "monitor_cve_feeds",
+      "signature": "def monitor_cve_feeds(hours: int = 24, severity_filter: str = \"HIGH,CRITICAL\", keywords: str = \"\") -> Dict[str, Any]:",
+      "description": "Monitor CVE databases for new vulnerabilities with AI analysis.",
+      "line_start": 4012,
+      "line_end": 4041,
+      "http_method": "POST",
+      "endpoint": "/api/vuln-intel/cve-monitor",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/vuln-intel/cve-monitor"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/115_monitor_cve_feeds.py"
+    },
+    {
+      "name": "generate_exploit_from_cve",
+      "signature": "def generate_exploit_from_cve(cve_id: str, target_os: str = \"\", target_arch: str = \"x64\", exploit_type: str = \"poc\", evasion_level: str = \"none\") -> Dict[str, Any]:",
+      "description": "Generate working exploits from CVE information using AI-powered analysis.",
+      "line_start": 4043,
+      "line_end": 4080,
+      "http_method": "POST",
+      "endpoint": "/api/vuln-intel/exploit-generate",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/vuln-intel/exploit-generate"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/116_generate_exploit_from_cve.py"
+    },
+    {
+      "name": "discover_attack_chains",
+      "signature": "def discover_attack_chains(target_software: str, attack_depth: int = 3, include_zero_days: bool = False) -> Dict[str, Any]:",
+      "description": "Discover multi-stage attack chains for target software with vulnerability correlation.",
+      "line_start": 4082,
+      "line_end": 4114,
+      "http_method": "POST",
+      "endpoint": "/api/vuln-intel/attack-chains",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/vuln-intel/attack-chains"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/117_discover_attack_chains.py"
+    },
+    {
+      "name": "research_zero_day_opportunities",
+      "signature": "def research_zero_day_opportunities(target_software: str, analysis_depth: str = \"standard\", source_code_url: str = \"\") -> Dict[str, Any]:",
+      "description": "Automated zero-day vulnerability research using AI analysis and pattern recognition.",
+      "line_start": 4116,
+      "line_end": 4151,
+      "http_method": "POST",
+      "endpoint": "/api/vuln-intel/zero-day-research",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/vuln-intel/zero-day-research"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/118_research_zero_day_opportunities.py"
+    },
+    {
+      "name": "correlate_threat_intelligence",
+      "signature": "def correlate_threat_intelligence(indicators: str, timeframe: str = \"30d\", sources: str = \"all\") -> Dict[str, Any]:",
+      "description": "Correlate threat intelligence across multiple sources with advanced analysis.",
+      "line_start": 4153,
+      "line_end": 4197,
+      "http_method": "POST",
+      "endpoint": "/api/vuln-intel/threat-feeds",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/vuln-intel/threat-feeds"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/119_correlate_threat_intelligence.py"
+    },
+    {
+      "name": "advanced_payload_generation",
+      "signature": "def advanced_payload_generation(attack_type: str, target_context: str = \"\", evasion_level: str = \"standard\", custom_constraints: str = \"\") -> Dict[str, Any]:",
+      "description": "Generate advanced payloads with AI-powered evasion techniques and contextual adaptation.",
+      "line_start": 4199,
+      "line_end": 4245,
+      "http_method": "POST",
+      "endpoint": "/api/ai/advanced-payload-generation",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/ai/advanced-payload-generation"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/120_advanced_payload_generation.py"
+    },
+    {
+      "name": "vulnerability_intelligence_dashboard",
+      "signature": "def vulnerability_intelligence_dashboard() -> Dict[str, Any]:",
+      "description": "Get a comprehensive vulnerability intelligence dashboard with latest threats and trends.",
+      "line_start": 4247,
+      "line_end": 4299,
+      "http_method": "POST",
+      "endpoint": "/api/vuln-intel/cve-monitor",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/vuln-intel/cve-monitor"
+        },
+        {
+          "method": "safe_post",
+          "endpoint": "/api/vuln-intel/zero-day-research"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/121_vulnerability_intelligence_dashboard.py"
+    },
+    {
+      "name": "threat_hunting_assistant",
+      "signature": "def threat_hunting_assistant(target_environment: str, threat_indicators: str = \"\", hunt_focus: str = \"general\") -> Dict[str, Any]:",
+      "description": "AI-powered threat hunting assistant with vulnerability correlation and attack simulation.",
+      "line_start": 4301,
+      "line_end": 4405,
+      "http_method": null,
+      "endpoint": null,
+      "endpoint_calls": [],
+      "source_file": "hexforge/sources/mcp_tools/122_threat_hunting_assistant.py"
+    },
+    {
+      "name": "get_live_dashboard",
+      "signature": "def get_live_dashboard() -> Dict[str, Any]:",
+      "description": "Get a beautiful live dashboard showing all active processes with enhanced visual formatting.",
+      "line_start": 4411,
+      "line_end": 4425,
+      "http_method": "GET",
+      "endpoint": "/api/processes/dashboard",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/processes/dashboard"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/123_get_live_dashboard.py"
+    },
+    {
+      "name": "create_vulnerability_report",
+      "signature": "def create_vulnerability_report(vulnerabilities: str, target: str = \"\", scan_type: str = \"comprehensive\") -> Dict[str, Any]:",
+      "description": "Create a beautiful vulnerability report with severity-based styling and visual indicators.",
+      "line_start": 4427,
+      "line_end": 4479,
+      "http_method": "POST",
+      "endpoint": "/api/visual/summary-report",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/visual/summary-report"
+        },
+        {
+          "method": "safe_post",
+          "endpoint": "/api/visual/vulnerability-card"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/124_create_vulnerability_report.py"
+    },
+    {
+      "name": "format_tool_output_visual",
+      "signature": "def format_tool_output_visual(tool_name: str, output: str, success: bool = True) -> Dict[str, Any]:",
+      "description": "Format tool output with beautiful visual styling, syntax highlighting, and structure.",
+      "line_start": 4481,
+      "line_end": 4508,
+      "http_method": "POST",
+      "endpoint": "/api/visual/tool-output",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/visual/tool-output"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/125_format_tool_output_visual.py"
+    },
+    {
+      "name": "create_scan_summary",
+      "signature": "def create_scan_summary(target: str, tools_used: str, vulnerabilities_found: int = 0,",
+      "description": "Create a comprehensive scan summary report with beautiful visual formatting.",
+      "line_start": 4510,
+      "line_end": 4544,
+      "http_method": "POST",
+      "endpoint": "/api/visual/summary-report",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/visual/summary-report"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/126_create_scan_summary.py"
+    },
+    {
+      "name": "display_system_metrics",
+      "signature": "def display_system_metrics() -> Dict[str, Any]:",
+      "description": "Display current system metrics and performance indicators with visual formatting.",
+      "line_start": 4546,
+      "line_end": 4589,
+      "http_method": "GET",
+      "endpoint": "/api/telemetry",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/telemetry"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/127_display_system_metrics.py"
+    },
+    {
+      "name": "analyze_target_intelligence",
+      "signature": "def analyze_target_intelligence(target: str) -> Dict[str, Any]:",
+      "description": "Analyze target using AI-powered intelligence to create comprehensive profile.",
+      "line_start": 4595,
+      "line_end": 4617,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/analyze-target",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/analyze-target"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/128_analyze_target_intelligence.py"
+    },
+    {
+      "name": "select_optimal_tools_ai",
+      "signature": "def select_optimal_tools_ai(target: str, objective: str = \"comprehensive\") -> Dict[str, Any]:",
+      "description": "Use AI to select optimal security tools based on target analysis and testing objective.",
+      "line_start": 4619,
+      "line_end": 4645,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/select-tools",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/select-tools"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/129_select_optimal_tools_ai.py"
+    },
+    {
+      "name": "optimize_tool_parameters_ai",
+      "signature": "def optimize_tool_parameters_ai(target: str, tool: str, context: str = \"{}\") -> Dict[str, Any]:",
+      "description": "Use AI to optimize tool parameters based on target profile and context.",
+      "line_start": 4647,
+      "line_end": 4682,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/optimize-parameters",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/optimize-parameters"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/130_optimize_tool_parameters_ai.py"
+    },
+    {
+      "name": "create_attack_chain_ai",
+      "signature": "def create_attack_chain_ai(target: str, objective: str = \"comprehensive\") -> Dict[str, Any]:",
+      "description": "Create an intelligent attack chain using AI-driven tool sequencing and optimization.",
+      "line_start": 4684,
+      "line_end": 4714,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/create-attack-chain",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/create-attack-chain"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/131_create_attack_chain_ai.py"
+    },
+    {
+      "name": "intelligent_smart_scan",
+      "signature": "def intelligent_smart_scan(target: str, objective: str = \"comprehensive\", max_tools: int = 5) -> Dict[str, Any]:",
+      "description": "Execute an intelligent scan using AI-driven tool selection and parameter optimization.",
+      "line_start": 4716,
+      "line_end": 4767,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/smart-scan",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/smart-scan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/132_intelligent_smart_scan.py"
+    },
+    {
+      "name": "detect_technologies_ai",
+      "signature": "def detect_technologies_ai(target: str) -> Dict[str, Any]:",
+      "description": "Use AI to detect technologies and provide technology-specific testing recommendations.",
+      "line_start": 4769,
+      "line_end": 4799,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/technology-detection",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/technology-detection"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/133_detect_technologies_ai.py"
+    },
+    {
+      "name": "ai_reconnaissance_workflow",
+      "signature": "def ai_reconnaissance_workflow(target: str, depth: str = \"standard\") -> Dict[str, Any]:",
+      "description": "Execute AI-driven reconnaissance workflow with intelligent tool chaining.",
+      "line_start": 4801,
+      "line_end": 4848,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/analyze-target",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/analyze-target"
+        },
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/create-attack-chain"
+        },
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/smart-scan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/134_ai_reconnaissance_workflow.py"
+    },
+    {
+      "name": "ai_vulnerability_assessment",
+      "signature": "def ai_vulnerability_assessment(target: str, focus_areas: str = \"all\") -> Dict[str, Any]:",
+      "description": "Perform AI-driven vulnerability assessment with intelligent prioritization.",
+      "line_start": 4850,
+      "line_end": 4904,
+      "http_method": "POST",
+      "endpoint": "/api/intelligence/analyze-target",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/analyze-target"
+        },
+        {
+          "method": "safe_post",
+          "endpoint": "/api/intelligence/smart-scan"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/135_ai_vulnerability_assessment.py"
+    },
+    {
+      "name": "bugbounty_reconnaissance_workflow",
+      "signature": "def bugbounty_reconnaissance_workflow(domain: str, scope: str = \"\", out_of_scope: str = \"\",",
+      "description": "Create comprehensive reconnaissance workflow for bug bounty hunting.",
+      "line_start": 4910,
+      "line_end": 4941,
+      "http_method": "POST",
+      "endpoint": "/api/bugbounty/reconnaissance-workflow",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/bugbounty/reconnaissance-workflow"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/136_bugbounty_reconnaissance_workflow.py"
+    },
+    {
+      "name": "bugbounty_vulnerability_hunting",
+      "signature": "def bugbounty_vulnerability_hunting(domain: str, priority_vulns: str = \"rce,sqli,xss,idor,ssrf\",",
+      "description": "Create vulnerability hunting workflow prioritized by impact and bounty potential.",
+      "line_start": 4943,
+      "line_end": 4972,
+      "http_method": "POST",
+      "endpoint": "/api/bugbounty/vulnerability-hunting-workflow",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/bugbounty/vulnerability-hunting-workflow"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/137_bugbounty_vulnerability_hunting.py"
+    },
+    {
+      "name": "bugbounty_business_logic_testing",
+      "signature": "def bugbounty_business_logic_testing(domain: str, program_type: str = \"web\") -> Dict[str, Any]:",
+      "description": "Create business logic testing workflow for advanced bug bounty hunting.",
+      "line_start": 4974,
+      "line_end": 5001,
+      "http_method": "POST",
+      "endpoint": "/api/bugbounty/business-logic-workflow",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/bugbounty/business-logic-workflow"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/138_bugbounty_business_logic_testing.py"
+    },
+    {
+      "name": "bugbounty_osint_gathering",
+      "signature": "def bugbounty_osint_gathering(domain: str) -> Dict[str, Any]:",
+      "description": "Create OSINT (Open Source Intelligence) gathering workflow for bug bounty reconnaissance.",
+      "line_start": 5003,
+      "line_end": 5026,
+      "http_method": "POST",
+      "endpoint": "/api/bugbounty/osint-workflow",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/bugbounty/osint-workflow"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/139_bugbounty_osint_gathering.py"
+    },
+    {
+      "name": "bugbounty_file_upload_testing",
+      "signature": "def bugbounty_file_upload_testing(target_url: str) -> Dict[str, Any]:",
+      "description": "Create file upload vulnerability testing workflow with bypass techniques.",
+      "line_start": 5028,
+      "line_end": 5051,
+      "http_method": "POST",
+      "endpoint": "/api/bugbounty/file-upload-testing",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/bugbounty/file-upload-testing"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/140_bugbounty_file_upload_testing.py"
+    },
+    {
+      "name": "bugbounty_comprehensive_assessment",
+      "signature": "def bugbounty_comprehensive_assessment(domain: str, scope: str = \"\",",
+      "description": "Create comprehensive bug bounty assessment combining all specialized workflows.",
+      "line_start": 5053,
+      "line_end": 5089,
+      "http_method": "POST",
+      "endpoint": "/api/bugbounty/comprehensive-assessment",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/bugbounty/comprehensive-assessment"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/141_bugbounty_comprehensive_assessment.py"
+    },
+    {
+      "name": "bugbounty_authentication_bypass_testing",
+      "signature": "def bugbounty_authentication_bypass_testing(target_url: str, auth_type: str = \"form\") -> Dict[str, Any]:",
+      "description": "Create authentication bypass testing workflow for bug bounty hunting.",
+      "line_start": 5091,
+      "line_end": 5150,
+      "http_method": null,
+      "endpoint": null,
+      "endpoint_calls": [],
+      "source_file": "hexforge/sources/mcp_tools/142_bugbounty_authentication_bypass_testing.py"
+    },
+    {
+      "name": "http_framework_test",
+      "signature": "def http_framework_test(url: str, method: str = \"GET\", data: dict = {},",
+      "description": "Enhanced HTTP testing framework (Burp Suite alternative) for comprehensive web security testing.",
+      "line_start": 5156,
+      "line_end": 5195,
+      "http_method": "POST",
+      "endpoint": "/api/tools/http-framework",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/http-framework"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/143_http_framework_test.py"
+    },
+    {
+      "name": "browser_agent_inspect",
+      "signature": "def browser_agent_inspect(url: str, headless: bool = True, wait_time: int = 5,",
+      "description": "AI-powered browser agent for comprehensive web application inspection and security analysis.",
+      "line_start": 5197,
+      "line_end": 5242,
+      "http_method": "POST",
+      "endpoint": "/api/tools/browser-agent",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/browser-agent"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/144_browser_agent_inspect.py"
+    },
+    {
+      "name": "http_set_rules",
+      "signature": "def http_set_rules(rules: list) -> Dict[str, Any]:",
+      "description": "Set match/replace rules used to rewrite parts of URL/query/headers/body before sending. Rule format: {'where':'url|query|headers|body','pattern':'regex','replacement':'string'}",
+      "line_start": 5245,
+      "line_end": 5250,
+      "http_method": "POST",
+      "endpoint": "/api/tools/http-framework",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/http-framework"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/145_http_set_rules.py"
+    },
+    {
+      "name": "http_set_scope",
+      "signature": "def http_set_scope(host: str, include_subdomains: bool = True) -> Dict[str, Any]:",
+      "description": "Define in-scope host (and optionally subdomains) so out-of-scope requests are skipped.",
+      "line_start": 5252,
+      "line_end": 5256,
+      "http_method": "POST",
+      "endpoint": "/api/tools/http-framework",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/http-framework"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/146_http_set_scope.py"
+    },
+    {
+      "name": "http_repeater",
+      "signature": "def http_repeater(request_spec: dict) -> Dict[str, Any]:",
+      "description": "Send a crafted request (Burp Repeater equivalent). request_spec keys: url, method, headers, cookies, data.",
+      "line_start": 5258,
+      "line_end": 5262,
+      "http_method": "POST",
+      "endpoint": "/api/tools/http-framework",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/http-framework"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/147_http_repeater.py"
+    },
+    {
+      "name": "http_intruder",
+      "signature": "def http_intruder(url: str, method: str = \"GET\", location: str = \"query\", params: list = None,",
+      "description": "Simple Intruder (sniper) fuzzing. Iterates payloads over each param individually. location: query|body|headers|cookie.",
+      "line_start": 5264,
+      "line_end": 5279,
+      "http_method": "POST",
+      "endpoint": "/api/tools/http-framework",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/http-framework"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/148_http_intruder.py"
+    },
+    {
+      "name": "burpsuite_alternative_scan",
+      "signature": "def burpsuite_alternative_scan(target: str, scan_type: str = \"comprehensive\",",
+      "description": "Comprehensive Burp Suite alternative combining HTTP framework and browser agent for complete web security testing.",
+      "line_start": 5281,
+      "line_end": 5340,
+      "http_method": "POST",
+      "endpoint": "/api/tools/burpsuite-alternative",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/tools/burpsuite-alternative"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/149_burpsuite_alternative_scan.py"
+    },
+    {
+      "name": "error_handling_statistics",
+      "signature": "def error_handling_statistics() -> Dict[str, Any]:",
+      "description": "Get intelligent error handling system statistics and recent error patterns.",
+      "line_start": 5342,
+      "line_end": 5371,
+      "http_method": "GET",
+      "endpoint": "/api/error-handling/statistics",
+      "endpoint_calls": [
+        {
+          "method": "safe_get",
+          "endpoint": "/api/error-handling/statistics"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/150_error_handling_statistics.py"
+    },
+    {
+      "name": "test_error_recovery",
+      "signature": "def test_error_recovery(tool_name: str, error_type: str = \"timeout\",",
+      "description": "Test the intelligent error recovery system with simulated failures.",
+      "line_start": 5373,
+      "line_end": 5412,
+      "http_method": "POST",
+      "endpoint": "/api/error-handling/test-recovery",
+      "endpoint_calls": [
+        {
+          "method": "safe_post",
+          "endpoint": "/api/error-handling/test-recovery"
+        }
+      ],
+      "source_file": "hexforge/sources/mcp_tools/151_test_error_recovery.py"
+    }
+  ],
+  "http_routes": [
+    {
+      "route": "/health",
+      "methods": [
+        "GET"
+      ],
+      "handler": "health_check",
+      "description": "Health check endpoint with comprehensive tool detection",
+      "line_start": 9029,
+      "line_end": 9140,
+      "source_file": "hexforge/sources/http_routes/001_health_check.py"
+    },
+    {
+      "route": "/api/command",
+      "methods": [
+        "POST"
+      ],
+      "handler": "generic_command",
+      "description": "Execute any command provided in the request with enhanced logging",
+      "line_start": 9142,
+      "line_end": 9163,
+      "source_file": "hexforge/sources/http_routes/002_generic_command.py"
+    },
+    {
+      "route": "/api/files/create",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_file",
+      "description": "Create a new file",
+      "line_start": 9167,
+      "line_end": 9183,
+      "source_file": "hexforge/sources/http_routes/003_create_file.py"
+    },
+    {
+      "route": "/api/files/modify",
+      "methods": [
+        "POST"
+      ],
+      "handler": "modify_file",
+      "description": "Modify an existing file",
+      "line_start": 9185,
+      "line_end": 9201,
+      "source_file": "hexforge/sources/http_routes/004_modify_file.py"
+    },
+    {
+      "route": "/api/files/delete",
+      "methods": [
+        "DELETE"
+      ],
+      "handler": "delete_file",
+      "description": "Delete a file or directory",
+      "line_start": 9203,
+      "line_end": 9217,
+      "source_file": "hexforge/sources/http_routes/005_delete_file.py"
+    },
+    {
+      "route": "/api/files/list",
+      "methods": [
+        "GET"
+      ],
+      "handler": "list_files",
+      "description": "List files in a directory",
+      "line_start": 9219,
+      "line_end": 9228,
+      "source_file": "hexforge/sources/http_routes/006_list_files.py"
+    },
+    {
+      "route": "/api/payloads/generate",
+      "methods": [
+        "POST"
+      ],
+      "handler": "generate_payload",
+      "description": "Generate large payloads for testing",
+      "line_start": 9231,
+      "line_end": 9270,
+      "source_file": "hexforge/sources/http_routes/007_generate_payload.py"
+    },
+    {
+      "route": "/api/cache/stats",
+      "methods": [
+        "GET"
+      ],
+      "handler": "cache_stats",
+      "description": "Get cache statistics",
+      "line_start": 9273,
+      "line_end": 9276,
+      "source_file": "hexforge/sources/http_routes/008_cache_stats.py"
+    },
+    {
+      "route": "/api/cache/clear",
+      "methods": [
+        "POST"
+      ],
+      "handler": "clear_cache",
+      "description": "Clear the cache",
+      "line_start": 9278,
+      "line_end": 9284,
+      "source_file": "hexforge/sources/http_routes/009_clear_cache.py"
+    },
+    {
+      "route": "/api/telemetry",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_telemetry",
+      "description": "Get system telemetry",
+      "line_start": 9287,
+      "line_end": 9290,
+      "source_file": "hexforge/sources/http_routes/010_get_telemetry.py"
+    },
+    {
+      "route": "/api/processes/list",
+      "methods": [
+        "GET"
+      ],
+      "handler": "list_processes",
+      "description": "List all active processes",
+      "line_start": 9296,
+      "line_end": 9320,
+      "source_file": "hexforge/sources/http_routes/011_list_processes.py"
+    },
+    {
+      "route": "/api/processes/status/<int:pid>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_process_status",
+      "description": "Get status of a specific process",
+      "line_start": 9322,
+      "line_end": 9351,
+      "source_file": "hexforge/sources/http_routes/012_get_process_status.py"
+    },
+    {
+      "route": "/api/processes/terminate/<int:pid>",
+      "methods": [
+        "POST"
+      ],
+      "handler": "terminate_process",
+      "description": "Terminate a specific process",
+      "line_start": 9353,
+      "line_end": 9373,
+      "source_file": "hexforge/sources/http_routes/013_terminate_process.py"
+    },
+    {
+      "route": "/api/processes/pause/<int:pid>",
+      "methods": [
+        "POST"
+      ],
+      "handler": "pause_process",
+      "description": "Pause a specific process",
+      "line_start": 9375,
+      "line_end": 9395,
+      "source_file": "hexforge/sources/http_routes/014_pause_process.py"
+    },
+    {
+      "route": "/api/processes/resume/<int:pid>",
+      "methods": [
+        "POST"
+      ],
+      "handler": "resume_process",
+      "description": "Resume a paused process",
+      "line_start": 9397,
+      "line_end": 9417,
+      "source_file": "hexforge/sources/http_routes/015_resume_process.py"
+    },
+    {
+      "route": "/api/processes/dashboard",
+      "methods": [
+        "GET"
+      ],
+      "handler": "process_dashboard",
+      "description": "Get enhanced process dashboard with visual status using ModernVisualEngine",
+      "line_start": 9419,
+      "line_end": 9470,
+      "source_file": "hexforge/sources/http_routes/016_process_dashboard.py"
+    },
+    {
+      "route": "/api/visual/vulnerability-card",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_vulnerability_card",
+      "description": "Create a beautiful vulnerability card using ModernVisualEngine",
+      "line_start": 9472,
+      "line_end": 9491,
+      "source_file": "hexforge/sources/http_routes/017_create_vulnerability_card.py"
+    },
+    {
+      "route": "/api/visual/summary-report",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_summary_report",
+      "description": "Create a beautiful summary report using ModernVisualEngine",
+      "line_start": 9493,
+      "line_end": 9513,
+      "source_file": "hexforge/sources/http_routes/018_create_summary_report.py"
+    },
+    {
+      "route": "/api/visual/tool-output",
+      "methods": [
+        "POST"
+      ],
+      "handler": "format_tool_output",
+      "description": "Format tool output using ModernVisualEngine",
+      "line_start": 9515,
+      "line_end": 9538,
+      "source_file": "hexforge/sources/http_routes/019_format_tool_output.py"
+    },
+    {
+      "route": "/api/intelligence/analyze-target",
+      "methods": [
+        "POST"
+      ],
+      "handler": "analyze_target",
+      "description": "Analyze target and create comprehensive profile using Intelligent Decision Engine",
+      "line_start": 9544,
+      "line_end": 9569,
+      "source_file": "hexforge/sources/http_routes/020_analyze_target.py"
+    },
+    {
+      "route": "/api/intelligence/select-tools",
+      "methods": [
+        "POST"
+      ],
+      "handler": "select_optimal_tools",
+      "description": "Select optimal tools based on target profile and objective",
+      "line_start": 9571,
+      "line_end": 9604,
+      "source_file": "hexforge/sources/http_routes/021_select_optimal_tools.py"
+    },
+    {
+      "route": "/api/intelligence/optimize-parameters",
+      "methods": [
+        "POST"
+      ],
+      "handler": "optimize_tool_parameters",
+      "description": "Optimize tool parameters based on target profile and context",
+      "line_start": 9606,
+      "line_end": 9640,
+      "source_file": "hexforge/sources/http_routes/022_optimize_tool_parameters.py"
+    },
+    {
+      "route": "/api/intelligence/create-attack-chain",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_attack_chain",
+      "description": "Create an intelligent attack chain based on target profile",
+      "line_start": 9642,
+      "line_end": 9675,
+      "source_file": "hexforge/sources/http_routes/023_create_attack_chain.py"
+    },
+    {
+      "route": "/api/intelligence/smart-scan",
+      "methods": [
+        "POST"
+      ],
+      "handler": "intelligent_smart_scan",
+      "description": "Execute an intelligent scan using AI-driven tool selection and parameter optimization with parallel execution",
+      "line_start": 9677,
+      "line_end": 9827,
+      "source_file": "hexforge/sources/http_routes/024_intelligent_smart_scan.py"
+    },
+    {
+      "route": "/api/intelligence/technology-detection",
+      "methods": [
+        "POST"
+      ],
+      "handler": "detect_technologies",
+      "description": "Detect technologies and create technology-specific testing recommendations",
+      "line_start": 10046,
+      "line_end": 10097,
+      "source_file": "hexforge/sources/http_routes/025_detect_technologies.py"
+    },
+    {
+      "route": "/api/bugbounty/reconnaissance-workflow",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_reconnaissance_workflow",
+      "description": "Create comprehensive reconnaissance workflow for bug bounty hunting",
+      "line_start": 10103,
+      "line_end": 10139,
+      "source_file": "hexforge/sources/http_routes/026_create_reconnaissance_workflow.py"
+    },
+    {
+      "route": "/api/bugbounty/vulnerability-hunting-workflow",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_vulnerability_hunting_workflow",
+      "description": "Create vulnerability hunting workflow prioritized by impact",
+      "line_start": 10141,
+      "line_end": 10175,
+      "source_file": "hexforge/sources/http_routes/027_create_vulnerability_hunting_workflow.py"
+    },
+    {
+      "route": "/api/bugbounty/business-logic-workflow",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_business_logic_workflow",
+      "description": "Create business logic testing workflow",
+      "line_start": 10177,
+      "line_end": 10206,
+      "source_file": "hexforge/sources/http_routes/028_create_business_logic_workflow.py"
+    },
+    {
+      "route": "/api/bugbounty/osint-workflow",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_osint_workflow",
+      "description": "Create OSINT gathering workflow",
+      "line_start": 10208,
+      "line_end": 10236,
+      "source_file": "hexforge/sources/http_routes/029_create_osint_workflow.py"
+    },
+    {
+      "route": "/api/bugbounty/file-upload-testing",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_file_upload_testing",
+      "description": "Create file upload vulnerability testing workflow",
+      "line_start": 10238,
+      "line_end": 10267,
+      "source_file": "hexforge/sources/http_routes/030_create_file_upload_testing.py"
+    },
+    {
+      "route": "/api/bugbounty/comprehensive-assessment",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_comprehensive_bugbounty_assessment",
+      "description": "Create comprehensive bug bounty assessment combining all workflows",
+      "line_start": 10269,
+      "line_end": 10326,
+      "source_file": "hexforge/sources/http_routes/031_create_comprehensive_bugbounty_assessment.py"
+    },
+    {
+      "route": "/api/tools/nmap",
+      "methods": [
+        "POST"
+      ],
+      "handler": "nmap",
+      "description": "Execute nmap scan with enhanced logging, caching, and intelligent error handling",
+      "line_start": 10332,
+      "line_end": 10380,
+      "source_file": "hexforge/sources/http_routes/032_nmap.py"
+    },
+    {
+      "route": "/api/tools/gobuster",
+      "methods": [
+        "POST"
+      ],
+      "handler": "gobuster",
+      "description": "Execute gobuster with enhanced logging and intelligent error handling",
+      "line_start": 10382,
+      "line_end": 10432,
+      "source_file": "hexforge/sources/http_routes/033_gobuster.py"
+    },
+    {
+      "route": "/api/tools/nuclei",
+      "methods": [
+        "POST"
+      ],
+      "handler": "nuclei",
+      "description": "Execute Nuclei vulnerability scanner with enhanced logging and intelligent error handling",
+      "line_start": 10434,
+      "line_end": 10488,
+      "source_file": "hexforge/sources/http_routes/034_nuclei.py"
+    },
+    {
+      "route": "/api/tools/prowler",
+      "methods": [
+        "POST"
+      ],
+      "handler": "prowler",
+      "description": "Execute Prowler for AWS security assessment",
+      "line_start": 10494,
+      "line_end": 10536,
+      "source_file": "hexforge/sources/http_routes/035_prowler.py"
+    },
+    {
+      "route": "/api/tools/trivy",
+      "methods": [
+        "POST"
+      ],
+      "handler": "trivy",
+      "description": "Execute Trivy for container/filesystem vulnerability scanning",
+      "line_start": 10538,
+      "line_end": 10580,
+      "source_file": "hexforge/sources/http_routes/036_trivy.py"
+    },
+    {
+      "route": "/api/tools/scout-suite",
+      "methods": [
+        "POST"
+      ],
+      "handler": "scout_suite",
+      "description": "Execute Scout Suite for multi-cloud security assessment",
+      "line_start": 10586,
+      "line_end": 10624,
+      "source_file": "hexforge/sources/http_routes/037_scout_suite.py"
+    },
+    {
+      "route": "/api/tools/cloudmapper",
+      "methods": [
+        "POST"
+      ],
+      "handler": "cloudmapper",
+      "description": "Execute CloudMapper for AWS network visualization and security analysis",
+      "line_start": 10626,
+      "line_end": 10657,
+      "source_file": "hexforge/sources/http_routes/038_cloudmapper.py"
+    },
+    {
+      "route": "/api/tools/pacu",
+      "methods": [
+        "POST"
+      ],
+      "handler": "pacu",
+      "description": "Execute Pacu for AWS exploitation framework",
+      "line_start": 10659,
+      "line_end": 10709,
+      "source_file": "hexforge/sources/http_routes/039_pacu.py"
+    },
+    {
+      "route": "/api/tools/kube-hunter",
+      "methods": [
+        "POST"
+      ],
+      "handler": "kube_hunter",
+      "description": "Execute kube-hunter for Kubernetes penetration testing",
+      "line_start": 10711,
+      "line_end": 10753,
+      "source_file": "hexforge/sources/http_routes/040_kube_hunter.py"
+    },
+    {
+      "route": "/api/tools/kube-bench",
+      "methods": [
+        "POST"
+      ],
+      "handler": "kube_bench",
+      "description": "Execute kube-bench for CIS Kubernetes benchmark checks",
+      "line_start": 10755,
+      "line_end": 10789,
+      "source_file": "hexforge/sources/http_routes/041_kube_bench.py"
+    },
+    {
+      "route": "/api/tools/docker-bench-security",
+      "methods": [
+        "POST"
+      ],
+      "handler": "docker_bench_security",
+      "description": "Execute Docker Bench for Security for Docker security assessment",
+      "line_start": 10791,
+      "line_end": 10822,
+      "source_file": "hexforge/sources/http_routes/042_docker_bench_security.py"
+    },
+    {
+      "route": "/api/tools/clair",
+      "methods": [
+        "POST"
+      ],
+      "handler": "clair",
+      "description": "Execute Clair for container vulnerability analysis",
+      "line_start": 10824,
+      "line_end": 10856,
+      "source_file": "hexforge/sources/http_routes/043_clair.py"
+    },
+    {
+      "route": "/api/tools/falco",
+      "methods": [
+        "POST"
+      ],
+      "handler": "falco",
+      "description": "Execute Falco for runtime security monitoring",
+      "line_start": 10858,
+      "line_end": 10889,
+      "source_file": "hexforge/sources/http_routes/044_falco.py"
+    },
+    {
+      "route": "/api/tools/checkov",
+      "methods": [
+        "POST"
+      ],
+      "handler": "checkov",
+      "description": "Execute Checkov for infrastructure as code security scanning",
+      "line_start": 10891,
+      "line_end": 10926,
+      "source_file": "hexforge/sources/http_routes/045_checkov.py"
+    },
+    {
+      "route": "/api/tools/terrascan",
+      "methods": [
+        "POST"
+      ],
+      "handler": "terrascan",
+      "description": "Execute Terrascan for infrastructure as code security scanning",
+      "line_start": 10928,
+      "line_end": 10960,
+      "source_file": "hexforge/sources/http_routes/046_terrascan.py"
+    },
+    {
+      "route": "/api/tools/dirb",
+      "methods": [
+        "POST"
+      ],
+      "handler": "dirb",
+      "description": "Execute dirb with enhanced logging",
+      "line_start": 10962,
+      "line_end": 10990,
+      "source_file": "hexforge/sources/http_routes/047_dirb.py"
+    },
+    {
+      "route": "/api/tools/nikto",
+      "methods": [
+        "POST"
+      ],
+      "handler": "nikto",
+      "description": "Execute nikto with enhanced logging",
+      "line_start": 10992,
+      "line_end": 11019,
+      "source_file": "hexforge/sources/http_routes/048_nikto.py"
+    },
+    {
+      "route": "/api/tools/sqlmap",
+      "methods": [
+        "POST"
+      ],
+      "handler": "sqlmap",
+      "description": "Execute sqlmap with enhanced logging",
+      "line_start": 11021,
+      "line_end": 11052,
+      "source_file": "hexforge/sources/http_routes/049_sqlmap.py"
+    },
+    {
+      "route": "/api/tools/metasploit",
+      "methods": [
+        "POST"
+      ],
+      "handler": "metasploit",
+      "description": "Execute metasploit module with enhanced logging",
+      "line_start": 11054,
+      "line_end": 11096,
+      "source_file": "hexforge/sources/http_routes/050_metasploit.py"
+    },
+    {
+      "route": "/api/tools/hydra",
+      "methods": [
+        "POST"
+      ],
+      "handler": "hydra",
+      "description": "Execute hydra with enhanced logging",
+      "line_start": 11098,
+      "line_end": 11148,
+      "source_file": "hexforge/sources/http_routes/051_hydra.py"
+    },
+    {
+      "route": "/api/tools/john",
+      "methods": [
+        "POST"
+      ],
+      "handler": "john",
+      "description": "Execute john with enhanced logging",
+      "line_start": 11150,
+      "line_end": 11187,
+      "source_file": "hexforge/sources/http_routes/052_john.py"
+    },
+    {
+      "route": "/api/tools/wpscan",
+      "methods": [
+        "POST"
+      ],
+      "handler": "wpscan",
+      "description": "Execute wpscan with enhanced logging",
+      "line_start": 11189,
+      "line_end": 11216,
+      "source_file": "hexforge/sources/http_routes/053_wpscan.py"
+    },
+    {
+      "route": "/api/tools/enum4linux",
+      "methods": [
+        "POST"
+      ],
+      "handler": "enum4linux",
+      "description": "Execute enum4linux with enhanced logging",
+      "line_start": 11218,
+      "line_end": 11242,
+      "source_file": "hexforge/sources/http_routes/054_enum4linux.py"
+    },
+    {
+      "route": "/api/tools/ffuf",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ffuf",
+      "description": "Execute FFuf web fuzzer with enhanced logging",
+      "line_start": 11244,
+      "line_end": 11285,
+      "source_file": "hexforge/sources/http_routes/055_ffuf.py"
+    },
+    {
+      "route": "/api/tools/netexec",
+      "methods": [
+        "POST"
+      ],
+      "handler": "netexec",
+      "description": "Execute NetExec (formerly CrackMapExec) with enhanced logging",
+      "line_start": 11287,
+      "line_end": 11331,
+      "source_file": "hexforge/sources/http_routes/056_netexec.py"
+    },
+    {
+      "route": "/api/tools/amass",
+      "methods": [
+        "POST"
+      ],
+      "handler": "amass",
+      "description": "Execute Amass for subdomain enumeration with enhanced logging",
+      "line_start": 11333,
+      "line_end": 11366,
+      "source_file": "hexforge/sources/http_routes/057_amass.py"
+    },
+    {
+      "route": "/api/tools/hashcat",
+      "methods": [
+        "POST"
+      ],
+      "handler": "hashcat",
+      "description": "Execute Hashcat for password cracking with enhanced logging",
+      "line_start": 11368,
+      "line_end": 11410,
+      "source_file": "hexforge/sources/http_routes/058_hashcat.py"
+    },
+    {
+      "route": "/api/tools/subfinder",
+      "methods": [
+        "POST"
+      ],
+      "handler": "subfinder",
+      "description": "Execute Subfinder for passive subdomain enumeration with enhanced logging",
+      "line_start": 11412,
+      "line_end": 11447,
+      "source_file": "hexforge/sources/http_routes/059_subfinder.py"
+    },
+    {
+      "route": "/api/tools/smbmap",
+      "methods": [
+        "POST"
+      ],
+      "handler": "smbmap",
+      "description": "Execute SMBMap for SMB share enumeration with enhanced logging",
+      "line_start": 11449,
+      "line_end": 11488,
+      "source_file": "hexforge/sources/http_routes/060_smbmap.py"
+    },
+    {
+      "route": "/api/tools/rustscan",
+      "methods": [
+        "POST"
+      ],
+      "handler": "rustscan",
+      "description": "Execute Rustscan for ultra-fast port scanning with enhanced logging",
+      "line_start": 11494,
+      "line_end": 11528,
+      "source_file": "hexforge/sources/http_routes/061_rustscan.py"
+    },
+    {
+      "route": "/api/tools/masscan",
+      "methods": [
+        "POST"
+      ],
+      "handler": "masscan",
+      "description": "Execute Masscan for high-speed Internet-scale port scanning with intelligent rate limiting",
+      "line_start": 11530,
+      "line_end": 11571,
+      "source_file": "hexforge/sources/http_routes/062_masscan.py"
+    },
+    {
+      "route": "/api/tools/nmap-advanced",
+      "methods": [
+        "POST"
+      ],
+      "handler": "nmap_advanced",
+      "description": "Execute advanced Nmap scans with custom NSE scripts and optimized timing",
+      "line_start": 11573,
+      "line_end": 11626,
+      "source_file": "hexforge/sources/http_routes/063_nmap_advanced.py"
+    },
+    {
+      "route": "/api/tools/autorecon",
+      "methods": [
+        "POST"
+      ],
+      "handler": "autorecon",
+      "description": "Execute AutoRecon for comprehensive automated reconnaissance",
+      "line_start": 11628,
+      "line_end": 11662,
+      "source_file": "hexforge/sources/http_routes/064_autorecon.py"
+    },
+    {
+      "route": "/api/tools/enum4linux-ng",
+      "methods": [
+        "POST"
+      ],
+      "handler": "enum4linux_ng",
+      "description": "Execute Enum4linux-ng for advanced SMB enumeration with enhanced logging",
+      "line_start": 11664,
+      "line_end": 11717,
+      "source_file": "hexforge/sources/http_routes/065_enum4linux_ng.py"
+    },
+    {
+      "route": "/api/tools/rpcclient",
+      "methods": [
+        "POST"
+      ],
+      "handler": "rpcclient",
+      "description": "Execute rpcclient for RPC enumeration with enhanced logging",
+      "line_start": 11719,
+      "line_end": 11761,
+      "source_file": "hexforge/sources/http_routes/066_rpcclient.py"
+    },
+    {
+      "route": "/api/tools/nbtscan",
+      "methods": [
+        "POST"
+      ],
+      "handler": "nbtscan",
+      "description": "Execute nbtscan for NetBIOS name scanning with enhanced logging",
+      "line_start": 11763,
+      "line_end": 11793,
+      "source_file": "hexforge/sources/http_routes/067_nbtscan.py"
+    },
+    {
+      "route": "/api/tools/arp-scan",
+      "methods": [
+        "POST"
+      ],
+      "handler": "arp_scan",
+      "description": "Execute arp-scan for network discovery with enhanced logging",
+      "line_start": 11795,
+      "line_end": 11830,
+      "source_file": "hexforge/sources/http_routes/068_arp_scan.py"
+    },
+    {
+      "route": "/api/tools/responder",
+      "methods": [
+        "POST"
+      ],
+      "handler": "responder",
+      "description": "Execute Responder for credential harvesting with enhanced logging",
+      "line_start": 11832,
+      "line_end": 11872,
+      "source_file": "hexforge/sources/http_routes/069_responder.py"
+    },
+    {
+      "route": "/api/tools/volatility",
+      "methods": [
+        "POST"
+      ],
+      "handler": "volatility",
+      "description": "Execute Volatility for memory forensics with enhanced logging",
+      "line_start": 11874,
+      "line_end": 11914,
+      "source_file": "hexforge/sources/http_routes/070_volatility.py"
+    },
+    {
+      "route": "/api/tools/msfvenom",
+      "methods": [
+        "POST"
+      ],
+      "handler": "msfvenom",
+      "description": "Execute MSFVenom to generate payloads with enhanced logging",
+      "line_start": 11916,
+      "line_end": 11959,
+      "source_file": "hexforge/sources/http_routes/071_msfvenom.py"
+    },
+    {
+      "route": "/api/tools/gdb",
+      "methods": [
+        "POST"
+      ],
+      "handler": "gdb",
+      "description": "Execute GDB for binary analysis and debugging with enhanced logging",
+      "line_start": 11965,
+      "line_end": 12012,
+      "source_file": "hexforge/sources/http_routes/072_gdb.py"
+    },
+    {
+      "route": "/api/tools/radare2",
+      "methods": [
+        "POST"
+      ],
+      "handler": "radare2",
+      "description": "Execute Radare2 for binary analysis and reverse engineering with enhanced logging",
+      "line_start": 12014,
+      "line_end": 12055,
+      "source_file": "hexforge/sources/http_routes/073_radare2.py"
+    },
+    {
+      "route": "/api/tools/binwalk",
+      "methods": [
+        "POST"
+      ],
+      "handler": "binwalk",
+      "description": "Execute Binwalk for firmware and file analysis with enhanced logging",
+      "line_start": 12057,
+      "line_end": 12090,
+      "source_file": "hexforge/sources/http_routes/074_binwalk.py"
+    },
+    {
+      "route": "/api/tools/ropgadget",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ropgadget",
+      "description": "Search for ROP gadgets in a binary using ROPgadget with enhanced logging",
+      "line_start": 12092,
+      "line_end": 12123,
+      "source_file": "hexforge/sources/http_routes/075_ropgadget.py"
+    },
+    {
+      "route": "/api/tools/checksec",
+      "methods": [
+        "POST"
+      ],
+      "handler": "checksec",
+      "description": "Check security features of a binary with enhanced logging",
+      "line_start": 12125,
+      "line_end": 12148,
+      "source_file": "hexforge/sources/http_routes/076_checksec.py"
+    },
+    {
+      "route": "/api/tools/xxd",
+      "methods": [
+        "POST"
+      ],
+      "handler": "xxd",
+      "description": "Create a hex dump of a file using xxd with enhanced logging",
+      "line_start": 12150,
+      "line_end": 12184,
+      "source_file": "hexforge/sources/http_routes/077_xxd.py"
+    },
+    {
+      "route": "/api/tools/strings",
+      "methods": [
+        "POST"
+      ],
+      "handler": "strings",
+      "description": "Extract strings from a binary file with enhanced logging",
+      "line_start": 12186,
+      "line_end": 12216,
+      "source_file": "hexforge/sources/http_routes/078_strings.py"
+    },
+    {
+      "route": "/api/tools/objdump",
+      "methods": [
+        "POST"
+      ],
+      "handler": "objdump",
+      "description": "Analyze a binary using objdump with enhanced logging",
+      "line_start": 12218,
+      "line_end": 12253,
+      "source_file": "hexforge/sources/http_routes/079_objdump.py"
+    },
+    {
+      "route": "/api/tools/ghidra",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ghidra",
+      "description": "Execute Ghidra for advanced binary analysis and reverse engineering",
+      "line_start": 12259,
+      "line_end": 12297,
+      "source_file": "hexforge/sources/http_routes/080_ghidra.py"
+    },
+    {
+      "route": "/api/tools/pwntools",
+      "methods": [
+        "POST"
+      ],
+      "handler": "pwntools",
+      "description": "Execute Pwntools for exploit development and automation",
+      "line_start": 12299,
+      "line_end": 12372,
+      "source_file": "hexforge/sources/http_routes/081_pwntools.py"
+    },
+    {
+      "route": "/api/tools/one-gadget",
+      "methods": [
+        "POST"
+      ],
+      "handler": "one_gadget",
+      "description": "Execute one_gadget to find one-shot RCE gadgets in libc",
+      "line_start": 12374,
+      "line_end": 12398,
+      "source_file": "hexforge/sources/http_routes/082_one_gadget.py"
+    },
+    {
+      "route": "/api/tools/libc-database",
+      "methods": [
+        "POST"
+      ],
+      "handler": "libc_database",
+      "description": "Execute libc-database for libc identification and offset lookup",
+      "line_start": 12400,
+      "line_end": 12439,
+      "source_file": "hexforge/sources/http_routes/083_libc_database.py"
+    },
+    {
+      "route": "/api/tools/gdb-peda",
+      "methods": [
+        "POST"
+      ],
+      "handler": "gdb_peda",
+      "description": "Execute GDB with PEDA for enhanced debugging and exploitation",
+      "line_start": 12441,
+      "line_end": 12501,
+      "source_file": "hexforge/sources/http_routes/084_gdb_peda.py"
+    },
+    {
+      "route": "/api/tools/angr",
+      "methods": [
+        "POST"
+      ],
+      "handler": "angr",
+      "description": "Execute angr for symbolic execution and binary analysis",
+      "line_start": 12503,
+      "line_end": 12592,
+      "source_file": "hexforge/sources/http_routes/085_angr.py"
+    },
+    {
+      "route": "/api/tools/ropper",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ropper",
+      "description": "Execute ropper for advanced ROP/JOP gadget searching",
+      "line_start": 12594,
+      "line_end": 12639,
+      "source_file": "hexforge/sources/http_routes/086_ropper.py"
+    },
+    {
+      "route": "/api/tools/pwninit",
+      "methods": [
+        "POST"
+      ],
+      "handler": "pwninit",
+      "description": "Execute pwninit for CTF binary exploitation setup",
+      "line_start": 12641,
+      "line_end": 12676,
+      "source_file": "hexforge/sources/http_routes/087_pwninit.py"
+    },
+    {
+      "route": "/api/tools/feroxbuster",
+      "methods": [
+        "POST"
+      ],
+      "handler": "feroxbuster",
+      "description": "Execute Feroxbuster for recursive content discovery with enhanced logging",
+      "line_start": 12682,
+      "line_end": 12711,
+      "source_file": "hexforge/sources/http_routes/088_feroxbuster.py"
+    },
+    {
+      "route": "/api/tools/dotdotpwn",
+      "methods": [
+        "POST"
+      ],
+      "handler": "dotdotpwn",
+      "description": "Execute DotDotPwn for directory traversal testing with enhanced logging",
+      "line_start": 12713,
+      "line_end": 12743,
+      "source_file": "hexforge/sources/http_routes/089_dotdotpwn.py"
+    },
+    {
+      "route": "/api/tools/xsser",
+      "methods": [
+        "POST"
+      ],
+      "handler": "xsser",
+      "description": "Execute XSSer for XSS vulnerability testing with enhanced logging",
+      "line_start": 12745,
+      "line_end": 12776,
+      "source_file": "hexforge/sources/http_routes/090_xsser.py"
+    },
+    {
+      "route": "/api/tools/wfuzz",
+      "methods": [
+        "POST"
+      ],
+      "handler": "wfuzz",
+      "description": "Execute Wfuzz for web application fuzzing with enhanced logging",
+      "line_start": 12778,
+      "line_end": 12806,
+      "source_file": "hexforge/sources/http_routes/091_wfuzz.py"
+    },
+    {
+      "route": "/api/tools/dirsearch",
+      "methods": [
+        "POST"
+      ],
+      "handler": "dirsearch",
+      "description": "Execute Dirsearch for advanced directory and file discovery with enhanced logging",
+      "line_start": 12812,
+      "line_end": 12842,
+      "source_file": "hexforge/sources/http_routes/092_dirsearch.py"
+    },
+    {
+      "route": "/api/tools/katana",
+      "methods": [
+        "POST"
+      ],
+      "handler": "katana",
+      "description": "Execute Katana for next-generation crawling and spidering with enhanced logging",
+      "line_start": 12844,
+      "line_end": 12880,
+      "source_file": "hexforge/sources/http_routes/093_katana.py"
+    },
+    {
+      "route": "/api/tools/gau",
+      "methods": [
+        "POST"
+      ],
+      "handler": "gau",
+      "description": "Execute Gau (Get All URLs) for URL discovery from multiple sources with enhanced logging",
+      "line_start": 12882,
+      "line_end": 12917,
+      "source_file": "hexforge/sources/http_routes/094_gau.py"
+    },
+    {
+      "route": "/api/tools/waybackurls",
+      "methods": [
+        "POST"
+      ],
+      "handler": "waybackurls",
+      "description": "Execute Waybackurls for historical URL discovery with enhanced logging",
+      "line_start": 12919,
+      "line_end": 12950,
+      "source_file": "hexforge/sources/http_routes/095_waybackurls.py"
+    },
+    {
+      "route": "/api/tools/arjun",
+      "methods": [
+        "POST"
+      ],
+      "handler": "arjun",
+      "description": "Execute Arjun for HTTP parameter discovery with enhanced logging",
+      "line_start": 12952,
+      "line_end": 12989,
+      "source_file": "hexforge/sources/http_routes/096_arjun.py"
+    },
+    {
+      "route": "/api/tools/paramspider",
+      "methods": [
+        "POST"
+      ],
+      "handler": "paramspider",
+      "description": "Execute ParamSpider for parameter mining from web archives with enhanced logging",
+      "line_start": 12991,
+      "line_end": 13023,
+      "source_file": "hexforge/sources/http_routes/097_paramspider.py"
+    },
+    {
+      "route": "/api/tools/x8",
+      "methods": [
+        "POST"
+      ],
+      "handler": "x8",
+      "description": "Execute x8 for hidden parameter discovery with enhanced logging",
+      "line_start": 13025,
+      "line_end": 13058,
+      "source_file": "hexforge/sources/http_routes/098_x8.py"
+    },
+    {
+      "route": "/api/tools/jaeles",
+      "methods": [
+        "POST"
+      ],
+      "handler": "jaeles",
+      "description": "Execute Jaeles for advanced vulnerability scanning with custom signatures",
+      "line_start": 13060,
+      "line_end": 13093,
+      "source_file": "hexforge/sources/http_routes/099_jaeles.py"
+    },
+    {
+      "route": "/api/tools/dalfox",
+      "methods": [
+        "POST"
+      ],
+      "handler": "dalfox",
+      "description": "Execute Dalfox for advanced XSS vulnerability scanning with enhanced logging",
+      "line_start": 13095,
+      "line_end": 13138,
+      "source_file": "hexforge/sources/http_routes/100_dalfox.py"
+    },
+    {
+      "route": "/api/tools/httpx",
+      "methods": [
+        "POST"
+      ],
+      "handler": "httpx",
+      "description": "Execute httpx for fast HTTP probing and technology detection",
+      "line_start": 13140,
+      "line_end": 13188,
+      "source_file": "hexforge/sources/http_routes/101_httpx.py"
+    },
+    {
+      "route": "/api/tools/anew",
+      "methods": [
+        "POST"
+      ],
+      "handler": "anew",
+      "description": "Execute anew for appending new lines to files (useful for data processing)",
+      "line_start": 13190,
+      "line_end": 13217,
+      "source_file": "hexforge/sources/http_routes/102_anew.py"
+    },
+    {
+      "route": "/api/tools/qsreplace",
+      "methods": [
+        "POST"
+      ],
+      "handler": "qsreplace",
+      "description": "Execute qsreplace for query string parameter replacement",
+      "line_start": 13219,
+      "line_end": 13243,
+      "source_file": "hexforge/sources/http_routes/103_qsreplace.py"
+    },
+    {
+      "route": "/api/tools/uro",
+      "methods": [
+        "POST"
+      ],
+      "handler": "uro",
+      "description": "Execute uro for filtering out similar URLs",
+      "line_start": 13245,
+      "line_end": 13276,
+      "source_file": "hexforge/sources/http_routes/104_uro.py"
+    },
+    {
+      "route": "/api/tools/http-framework",
+      "methods": [
+        "POST"
+      ],
+      "handler": "http_framework_endpoint",
+      "description": "Enhanced HTTP testing framework (Burp Suite alternative)",
+      "line_start": 14044,
+      "line_end": 14138,
+      "source_file": "hexforge/sources/http_routes/105_http_framework_endpoint.py"
+    },
+    {
+      "route": "/api/tools/browser-agent",
+      "methods": [
+        "POST"
+      ],
+      "handler": "browser_agent_endpoint",
+      "description": "AI-powered browser agent for web application inspection",
+      "line_start": 14140,
+      "line_end": 14227,
+      "source_file": "hexforge/sources/http_routes/106_browser_agent_endpoint.py"
+    },
+    {
+      "route": "/api/tools/burpsuite-alternative",
+      "methods": [
+        "POST"
+      ],
+      "handler": "burpsuite_alternative",
+      "description": "Comprehensive Burp Suite alternative combining HTTP framework and browser agent",
+      "line_start": 14229,
+      "line_end": 14321,
+      "source_file": "hexforge/sources/http_routes/107_burpsuite_alternative.py"
+    },
+    {
+      "route": "/api/tools/zap",
+      "methods": [
+        "POST"
+      ],
+      "handler": "zap",
+      "description": "Execute OWASP ZAP with enhanced logging",
+      "line_start": 14323,
+      "line_end": 14371,
+      "source_file": "hexforge/sources/http_routes/108_zap.py"
+    },
+    {
+      "route": "/api/tools/wafw00f",
+      "methods": [
+        "POST"
+      ],
+      "handler": "wafw00f",
+      "description": "Execute wafw00f to identify and fingerprint WAF products with enhanced logging",
+      "line_start": 14373,
+      "line_end": 14400,
+      "source_file": "hexforge/sources/http_routes/109_wafw00f.py"
+    },
+    {
+      "route": "/api/tools/fierce",
+      "methods": [
+        "POST"
+      ],
+      "handler": "fierce",
+      "description": "Execute fierce for DNS reconnaissance with enhanced logging",
+      "line_start": 14402,
+      "line_end": 14433,
+      "source_file": "hexforge/sources/http_routes/110_fierce.py"
+    },
+    {
+      "route": "/api/tools/dnsenum",
+      "methods": [
+        "POST"
+      ],
+      "handler": "dnsenum",
+      "description": "Execute dnsenum for DNS enumeration with enhanced logging",
+      "line_start": 14435,
+      "line_end": 14470,
+      "source_file": "hexforge/sources/http_routes/111_dnsenum.py"
+    },
+    {
+      "route": "/api/python/install",
+      "methods": [
+        "POST"
+      ],
+      "handler": "install_python_package",
+      "description": "Install a Python package in a virtual environment",
+      "line_start": 14473,
+      "line_end": 14501,
+      "source_file": "hexforge/sources/http_routes/112_install_python_package.py"
+    },
+    {
+      "route": "/api/python/execute",
+      "methods": [
+        "POST"
+      ],
+      "handler": "execute_python_script",
+      "description": "Execute a Python script in a virtual environment",
+      "line_start": 14503,
+      "line_end": 14539,
+      "source_file": "hexforge/sources/http_routes/113_execute_python_script.py"
+    },
+    {
+      "route": "/api/ai/generate_payload",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ai_generate_payload",
+      "description": "Generate AI-powered contextual payloads for security testing",
+      "line_start": 14754,
+      "line_end": 14782,
+      "source_file": "hexforge/sources/http_routes/114_ai_generate_payload.py"
+    },
+    {
+      "route": "/api/ai/test_payload",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ai_test_payload",
+      "description": "Test generated payload against target with AI analysis",
+      "line_start": 14784,
+      "line_end": 14840,
+      "source_file": "hexforge/sources/http_routes/115_ai_test_payload.py"
+    },
+    {
+      "route": "/api/tools/api_fuzzer",
+      "methods": [
+        "POST"
+      ],
+      "handler": "api_fuzzer",
+      "description": "Advanced API endpoint fuzzing with intelligent parameter discovery",
+      "line_start": 14846,
+      "line_end": 14901,
+      "source_file": "hexforge/sources/http_routes/116_api_fuzzer.py"
+    },
+    {
+      "route": "/api/tools/graphql_scanner",
+      "methods": [
+        "POST"
+      ],
+      "handler": "graphql_scanner",
+      "description": "Advanced GraphQL security scanning and introspection",
+      "line_start": 14903,
+      "line_end": 15008,
+      "source_file": "hexforge/sources/http_routes/117_graphql_scanner.py"
+    },
+    {
+      "route": "/api/tools/jwt_analyzer",
+      "methods": [
+        "POST"
+      ],
+      "handler": "jwt_analyzer",
+      "description": "Advanced JWT token analysis and vulnerability testing",
+      "line_start": 15010,
+      "line_end": 15126,
+      "source_file": "hexforge/sources/http_routes/118_jwt_analyzer.py"
+    },
+    {
+      "route": "/api/tools/api_schema_analyzer",
+      "methods": [
+        "POST"
+      ],
+      "handler": "api_schema_analyzer",
+      "description": "Analyze API schemas and identify potential security issues",
+      "line_start": 15128,
+      "line_end": 15234,
+      "source_file": "hexforge/sources/http_routes/119_api_schema_analyzer.py"
+    },
+    {
+      "route": "/api/tools/volatility3",
+      "methods": [
+        "POST"
+      ],
+      "handler": "volatility3",
+      "description": "Execute Volatility3 for advanced memory forensics with enhanced logging",
+      "line_start": 15240,
+      "line_end": 15278,
+      "source_file": "hexforge/sources/http_routes/120_volatility3.py"
+    },
+    {
+      "route": "/api/tools/foremost",
+      "methods": [
+        "POST"
+      ],
+      "handler": "foremost",
+      "description": "Execute Foremost for file carving with enhanced logging",
+      "line_start": 15280,
+      "line_end": 15318,
+      "source_file": "hexforge/sources/http_routes/121_foremost.py"
+    },
+    {
+      "route": "/api/tools/steghide",
+      "methods": [
+        "POST"
+      ],
+      "handler": "steghide",
+      "description": "Execute Steghide for steganography analysis with enhanced logging",
+      "line_start": 15320,
+      "line_end": 15367,
+      "source_file": "hexforge/sources/http_routes/122_steghide.py"
+    },
+    {
+      "route": "/api/tools/exiftool",
+      "methods": [
+        "POST"
+      ],
+      "handler": "exiftool",
+      "description": "Execute ExifTool for metadata extraction with enhanced logging",
+      "line_start": 15369,
+      "line_end": 15406,
+      "source_file": "hexforge/sources/http_routes/123_exiftool.py"
+    },
+    {
+      "route": "/api/tools/hashpump",
+      "methods": [
+        "POST"
+      ],
+      "handler": "hashpump",
+      "description": "Execute HashPump for hash length extension attacks with enhanced logging",
+      "line_start": 15408,
+      "line_end": 15438,
+      "source_file": "hexforge/sources/http_routes/124_hashpump.py"
+    },
+    {
+      "route": "/api/tools/hakrawler",
+      "methods": [
+        "POST"
+      ],
+      "handler": "hakrawler",
+      "description": "Execute Hakrawler for web endpoint discovery with enhanced logging",
+      "line_start": 15444,
+      "line_end": 15495,
+      "source_file": "hexforge/sources/http_routes/125_hakrawler.py"
+    },
+    {
+      "route": "/api/vuln-intel/cve-monitor",
+      "methods": [
+        "POST"
+      ],
+      "handler": "cve_monitor",
+      "description": "Monitor CVE databases for new vulnerabilities with AI analysis",
+      "line_start": 15501,
+      "line_end": 15553,
+      "source_file": "hexforge/sources/http_routes/126_cve_monitor.py"
+    },
+    {
+      "route": "/api/vuln-intel/exploit-generate",
+      "methods": [
+        "POST"
+      ],
+      "handler": "exploit_generate",
+      "description": "Generate exploits from vulnerability data using AI",
+      "line_start": 15555,
+      "line_end": 15626,
+      "source_file": "hexforge/sources/http_routes/127_exploit_generate.py"
+    },
+    {
+      "route": "/api/vuln-intel/attack-chains",
+      "methods": [
+        "POST"
+      ],
+      "handler": "discover_attack_chains",
+      "description": "Discover multi-stage attack possibilities",
+      "line_start": 15628,
+      "line_end": 15703,
+      "source_file": "hexforge/sources/http_routes/128_discover_attack_chains.py"
+    },
+    {
+      "route": "/api/vuln-intel/threat-feeds",
+      "methods": [
+        "POST"
+      ],
+      "handler": "threat_intelligence_feeds",
+      "description": "Aggregate and correlate threat intelligence from multiple sources",
+      "line_start": 15705,
+      "line_end": 15838,
+      "source_file": "hexforge/sources/http_routes/129_threat_intelligence_feeds.py"
+    },
+    {
+      "route": "/api/vuln-intel/zero-day-research",
+      "methods": [
+        "POST"
+      ],
+      "handler": "zero_day_research",
+      "description": "Automated zero-day vulnerability research using AI analysis",
+      "line_start": 15840,
+      "line_end": 15977,
+      "source_file": "hexforge/sources/http_routes/130_zero_day_research.py"
+    },
+    {
+      "route": "/api/ai/advanced-payload-generation",
+      "methods": [
+        "POST"
+      ],
+      "handler": "advanced_payload_generation",
+      "description": "Generate advanced payloads with AI-powered evasion techniques",
+      "line_start": 15979,
+      "line_end": 16115,
+      "source_file": "hexforge/sources/http_routes/131_advanced_payload_generation.py"
+    },
+    {
+      "route": "/api/ctf/create-challenge-workflow",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_ctf_challenge_workflow",
+      "description": "Create specialized workflow for CTF challenge",
+      "line_start": 16121,
+      "line_end": 16159,
+      "source_file": "hexforge/sources/http_routes/132_create_ctf_challenge_workflow.py"
+    },
+    {
+      "route": "/api/ctf/auto-solve-challenge",
+      "methods": [
+        "POST"
+      ],
+      "handler": "auto_solve_ctf_challenge",
+      "description": "Attempt to automatically solve a CTF challenge",
+      "line_start": 16161,
+      "line_end": 16199,
+      "source_file": "hexforge/sources/http_routes/133_auto_solve_ctf_challenge.py"
+    },
+    {
+      "route": "/api/ctf/team-strategy",
+      "methods": [
+        "POST"
+      ],
+      "handler": "create_ctf_team_strategy",
+      "description": "Create optimal team strategy for CTF competition",
+      "line_start": 16201,
+      "line_end": 16239,
+      "source_file": "hexforge/sources/http_routes/134_create_ctf_team_strategy.py"
+    },
+    {
+      "route": "/api/ctf/suggest-tools",
+      "methods": [
+        "POST"
+      ],
+      "handler": "suggest_ctf_tools",
+      "description": "Suggest optimal tools for CTF challenge based on description and category",
+      "line_start": 16241,
+      "line_end": 16276,
+      "source_file": "hexforge/sources/http_routes/135_suggest_ctf_tools.py"
+    },
+    {
+      "route": "/api/ctf/cryptography-solver",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ctf_cryptography_solver",
+      "description": "Advanced cryptography challenge solver with multiple attack methods",
+      "line_start": 16278,
+      "line_end": 16374,
+      "source_file": "hexforge/sources/http_routes/136_ctf_cryptography_solver.py"
+    },
+    {
+      "route": "/api/ctf/forensics-analyzer",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ctf_forensics_analyzer",
+      "description": "Advanced forensics challenge analyzer with multiple investigation techniques",
+      "line_start": 16376,
+      "line_end": 16517,
+      "source_file": "hexforge/sources/http_routes/137_ctf_forensics_analyzer.py"
+    },
+    {
+      "route": "/api/ctf/binary-analyzer",
+      "methods": [
+        "POST"
+      ],
+      "handler": "ctf_binary_analyzer",
+      "description": "Advanced binary analysis for reverse engineering and pwn challenges",
+      "line_start": 16519,
+      "line_end": 16693,
+      "source_file": "hexforge/sources/http_routes/138_ctf_binary_analyzer.py"
+    },
+    {
+      "route": "/api/process/execute-async",
+      "methods": [
+        "POST"
+      ],
+      "handler": "execute_command_async",
+      "description": "Execute command asynchronously using enhanced process management",
+      "line_start": 16699,
+      "line_end": 16724,
+      "source_file": "hexforge/sources/http_routes/139_execute_command_async.py"
+    },
+    {
+      "route": "/api/process/get-task-result/<task_id>",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_async_task_result",
+      "description": "Get result of asynchronous task",
+      "line_start": 16726,
+      "line_end": 16745,
+      "source_file": "hexforge/sources/http_routes/140_get_async_task_result.py"
+    },
+    {
+      "route": "/api/process/pool-stats",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_process_pool_stats",
+      "description": "Get process pool statistics and performance metrics",
+      "line_start": 16747,
+      "line_end": 16762,
+      "source_file": "hexforge/sources/http_routes/141_get_process_pool_stats.py"
+    },
+    {
+      "route": "/api/process/cache-stats",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_cache_stats",
+      "description": "Get advanced cache statistics",
+      "line_start": 16764,
+      "line_end": 16779,
+      "source_file": "hexforge/sources/http_routes/142_get_cache_stats.py"
+    },
+    {
+      "route": "/api/process/clear-cache",
+      "methods": [
+        "POST"
+      ],
+      "handler": "clear_process_cache",
+      "description": "Clear the advanced cache",
+      "line_start": 16781,
+      "line_end": 16796,
+      "source_file": "hexforge/sources/http_routes/143_clear_process_cache.py"
+    },
+    {
+      "route": "/api/process/resource-usage",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_resource_usage",
+      "description": "Get current system resource usage and trends",
+      "line_start": 16798,
+      "line_end": 16815,
+      "source_file": "hexforge/sources/http_routes/144_get_resource_usage.py"
+    },
+    {
+      "route": "/api/process/performance-dashboard",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_performance_dashboard",
+      "description": "Get performance dashboard data",
+      "line_start": 16817,
+      "line_end": 16848,
+      "source_file": "hexforge/sources/http_routes/145_get_performance_dashboard.py"
+    },
+    {
+      "route": "/api/process/terminate-gracefully/<int:pid>",
+      "methods": [
+        "POST"
+      ],
+      "handler": "terminate_process_gracefully",
+      "description": "Terminate process with graceful degradation",
+      "line_start": 16850,
+      "line_end": 16877,
+      "source_file": "hexforge/sources/http_routes/146_terminate_process_gracefully.py"
+    },
+    {
+      "route": "/api/process/auto-scaling",
+      "methods": [
+        "POST"
+      ],
+      "handler": "configure_auto_scaling",
+      "description": "Configure auto-scaling settings",
+      "line_start": 16879,
+      "line_end": 16903,
+      "source_file": "hexforge/sources/http_routes/147_configure_auto_scaling.py"
+    },
+    {
+      "route": "/api/process/scale-pool",
+      "methods": [
+        "POST"
+      ],
+      "handler": "manual_scale_pool",
+      "description": "Manually scale the process pool",
+      "line_start": 16905,
+      "line_end": 16947,
+      "source_file": "hexforge/sources/http_routes/148_manual_scale_pool.py"
+    },
+    {
+      "route": "/api/process/health-check",
+      "methods": [
+        "GET"
+      ],
+      "handler": "process_health_check",
+      "description": "Comprehensive health check of the process management system",
+      "line_start": 16949,
+      "line_end": 17039,
+      "source_file": "hexforge/sources/http_routes/149_process_health_check.py"
+    },
+    {
+      "route": "/api/error-handling/statistics",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_error_statistics",
+      "description": "Get error handling statistics",
+      "line_start": 17049,
+      "line_end": 17061,
+      "source_file": "hexforge/sources/http_routes/150_get_error_statistics.py"
+    },
+    {
+      "route": "/api/error-handling/test-recovery",
+      "methods": [
+        "POST"
+      ],
+      "handler": "test_error_recovery",
+      "description": "Test error recovery system with simulated failures",
+      "line_start": 17063,
+      "line_end": 17107,
+      "source_file": "hexforge/sources/http_routes/151_test_error_recovery.py"
+    },
+    {
+      "route": "/api/error-handling/fallback-chains",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_fallback_chains",
+      "description": "Get available fallback tool chains",
+      "line_start": 17109,
+      "line_end": 17135,
+      "source_file": "hexforge/sources/http_routes/152_get_fallback_chains.py"
+    },
+    {
+      "route": "/api/error-handling/execute-with-recovery",
+      "methods": [
+        "POST"
+      ],
+      "handler": "execute_with_recovery_endpoint",
+      "description": "Execute a command with intelligent error handling and recovery",
+      "line_start": 17137,
+      "line_end": 17168,
+      "source_file": "hexforge/sources/http_routes/153_execute_with_recovery_endpoint.py"
+    },
+    {
+      "route": "/api/error-handling/classify-error",
+      "methods": [
+        "POST"
+      ],
+      "handler": "classify_error_endpoint",
+      "description": "Classify an error message",
+      "line_start": 17170,
+      "line_end": 17200,
+      "source_file": "hexforge/sources/http_routes/154_classify_error_endpoint.py"
+    },
+    {
+      "route": "/api/error-handling/parameter-adjustments",
+      "methods": [
+        "POST"
+      ],
+      "handler": "get_parameter_adjustments",
+      "description": "Get parameter adjustments for a tool and error type",
+      "line_start": 17202,
+      "line_end": 17233,
+      "source_file": "hexforge/sources/http_routes/155_get_parameter_adjustments.py"
+    },
+    {
+      "route": "/api/error-handling/alternative-tools",
+      "methods": [
+        "GET"
+      ],
+      "handler": "get_alternative_tools",
+      "description": "Get alternative tools for a given tool",
+      "line_start": 17235,
+      "line_end": 17256,
+      "source_file": "hexforge/sources/http_routes/156_get_alternative_tools.py"
+    }
+  ],
+  "server_components": [
+    {
+      "kind": "class",
+      "name": "ModernVisualEngine",
+      "line_start": 105,
+      "line_end": 439,
+      "summary": "Beautiful, modern output formatting with animations and colors"
+    },
+    {
+      "kind": "class",
+      "name": "TargetType",
+      "line_start": 445,
+      "line_end": 453,
+      "summary": "Enumeration of different target types for intelligent analysis"
+    },
+    {
+      "kind": "class",
+      "name": "TechnologyStack",
+      "line_start": 455,
+      "line_end": 471,
+      "summary": "Common technology stacks for targeted testing"
+    },
+    {
+      "kind": "class",
+      "name": "TargetProfile",
+      "line_start": 474,
+      "line_end": 510,
+      "summary": "Comprehensive target analysis profile for intelligent decision making"
+    },
+    {
+      "kind": "class",
+      "name": "AttackStep",
+      "line_start": 513,
+      "line_end": 520,
+      "summary": "Individual step in an attack chain"
+    },
+    {
+      "kind": "class",
+      "name": "AttackChain",
+      "line_start": 522,
+      "line_end": 570,
+      "summary": "Represents a sequence of attacks for maximum impact"
+    },
+    {
+      "kind": "class",
+      "name": "IntelligentDecisionEngine",
+      "line_start": 572,
+      "line_end": 1542,
+      "summary": "AI-powered tool selection and parameter optimization engine"
+    },
+    {
+      "kind": "class",
+      "name": "ErrorType",
+      "line_start": 1558,
+      "line_end": 1570,
+      "summary": "Enumeration of different error types for intelligent handling"
+    },
+    {
+      "kind": "class",
+      "name": "RecoveryAction",
+      "line_start": 1572,
+      "line_end": 1580,
+      "summary": "Types of recovery actions that can be taken"
+    },
+    {
+      "kind": "class",
+      "name": "ErrorContext",
+      "line_start": 1583,
+      "line_end": 1594,
+      "summary": "Context information for error handling decisions"
+    },
+    {
+      "kind": "class",
+      "name": "RecoveryStrategy",
+      "line_start": 1597,
+      "line_end": 1604,
+      "summary": "Recovery strategy with configuration"
+    },
+    {
+      "kind": "class",
+      "name": "IntelligentErrorHandler",
+      "line_start": 1606,
+      "line_end": 2199,
+      "summary": "Advanced error handling with automatic recovery strategies"
+    },
+    {
+      "kind": "class",
+      "name": "GracefulDegradation",
+      "line_start": 2201,
+      "line_end": 2427,
+      "summary": "Ensure system continues operating even with partial tool failures"
+    },
+    {
+      "kind": "class",
+      "name": "BugBountyTarget",
+      "line_start": 2438,
+      "line_end": 2445,
+      "summary": "Bug bounty target information"
+    },
+    {
+      "kind": "class",
+      "name": "BugBountyWorkflowManager",
+      "line_start": 2447,
+      "line_end": 2697,
+      "summary": "Specialized workflow manager for bug bounty hunting"
+    },
+    {
+      "kind": "class",
+      "name": "FileUploadTestingFramework",
+      "line_start": 2699,
+      "line_end": 2773,
+      "summary": "Specialized framework for file upload vulnerability testing"
+    },
+    {
+      "kind": "class",
+      "name": "CTFChallenge",
+      "line_start": 2784,
+      "line_end": 2793,
+      "summary": "CTF challenge information"
+    },
+    {
+      "kind": "class",
+      "name": "CTFWorkflowManager",
+      "line_start": 2795,
+      "line_end": 3490,
+      "summary": "Specialized workflow manager for CTF competitions"
+    },
+    {
+      "kind": "class",
+      "name": "CTFToolManager",
+      "line_start": 3492,
+      "line_end": 3849,
+      "summary": "Advanced tool manager for CTF challenges with comprehensive tool arsenal"
+    },
+    {
+      "kind": "class",
+      "name": "CTFChallengeAutomator",
+      "line_start": 3855,
+      "line_end": 4070,
+      "summary": "Advanced automation system for CTF challenge solving"
+    },
+    {
+      "kind": "class",
+      "name": "CTFTeamCoordinator",
+      "line_start": 4072,
+      "line_end": 4217,
+      "summary": "Coordinate team efforts in CTF competitions"
+    },
+    {
+      "kind": "class",
+      "name": "TechnologyDetector",
+      "line_start": 4223,
+      "line_end": 4342,
+      "summary": "Advanced technology detection system for context-aware parameter selection"
+    },
+    {
+      "kind": "class",
+      "name": "RateLimitDetector",
+      "line_start": 4344,
+      "line_end": 4447,
+      "summary": "Intelligent rate limiting detection and automatic timing adjustment"
+    },
+    {
+      "kind": "class",
+      "name": "FailureRecoverySystem",
+      "line_start": 4449,
+      "line_end": 4542,
+      "summary": "Intelligent failure recovery with alternative tool selection"
+    },
+    {
+      "kind": "class",
+      "name": "PerformanceMonitor",
+      "line_start": 4544,
+      "line_end": 4633,
+      "summary": "Advanced performance monitoring with automatic resource allocation"
+    },
+    {
+      "kind": "class",
+      "name": "ParameterOptimizer",
+      "line_start": 4635,
+      "line_end": 4871,
+      "summary": "Advanced parameter optimization system with intelligent context-aware selection"
+    },
+    {
+      "kind": "class",
+      "name": "ProcessPool",
+      "line_start": 4877,
+      "line_end": 5083,
+      "summary": "Intelligent process pool with auto-scaling capabilities"
+    },
+    {
+      "kind": "class",
+      "name": "AdvancedCache",
+      "line_start": 5085,
+      "line_end": 5206,
+      "summary": "Advanced caching system with intelligent TTL and LRU eviction"
+    },
+    {
+      "kind": "class",
+      "name": "EnhancedProcessManager",
+      "line_start": 5208,
+      "line_end": 5421,
+      "summary": "Advanced process management with intelligent resource allocation"
+    },
+    {
+      "kind": "class",
+      "name": "ResourceMonitor",
+      "line_start": 5423,
+      "line_end": 5501,
+      "summary": "Advanced resource monitoring with historical tracking"
+    },
+    {
+      "kind": "class",
+      "name": "PerformanceDashboard",
+      "line_start": 5503,
+      "line_end": 5552,
+      "summary": "Real-time performance monitoring dashboard"
+    },
+    {
+      "kind": "class",
+      "name": "ProcessManager",
+      "line_start": 5576,
+      "line_end": 5703,
+      "summary": "Enhanced process manager for command termination and monitoring"
+    },
+    {
+      "kind": "class",
+      "name": "PythonEnvironmentManager",
+      "line_start": 5705,
+      "line_end": 5744,
+      "summary": "Manage Python virtual environments and dependencies"
+    },
+    {
+      "kind": "class",
+      "name": "CVEIntelligenceManager",
+      "line_start": 5753,
+      "line_end": 6615,
+      "summary": "Advanced CVE Intelligence and Vulnerability Management System"
+    },
+    {
+      "kind": "class",
+      "name": "ColoredFormatter",
+      "line_start": 6618,
+      "line_end": 6643,
+      "summary": "Custom formatter with colors and emojis"
+    },
+    {
+      "kind": "function",
+      "name": "setup_logging",
+      "line_start": 6646,
+      "line_end": 6663,
+      "summary": "Setup enhanced logging with colors and formatting"
+    },
+    {
+      "kind": "class",
+      "name": "HexForgeCache",
+      "line_start": 6671,
+      "line_end": 6734,
+      "summary": "Advanced caching system for command results"
+    },
+    {
+      "kind": "class",
+      "name": "TelemetryCollector",
+      "line_start": 6739,
+      "line_end": 6781,
+      "summary": "Collect and manage system telemetry"
+    },
+    {
+      "kind": "class",
+      "name": "EnhancedCommandExecutor",
+      "line_start": 6786,
+      "line_end": 7006,
+      "summary": "Enhanced command executor with caching, progress tracking, and better output handling"
+    },
+    {
+      "kind": "class",
+      "name": "AIExploitGenerator",
+      "line_start": 7030,
+      "line_end": 8511,
+      "summary": "AI-powered exploit development and enhancement system"
+    },
+    {
+      "kind": "class",
+      "name": "VulnerabilityCorrelator",
+      "line_start": 8513,
+      "line_end": 8632,
+      "summary": "Correlate vulnerabilities for multi-stage attack chain discovery"
+    },
+    {
+      "kind": "function",
+      "name": "execute_command",
+      "line_start": 8639,
+      "line_end": 8665,
+      "summary": "Execute a shell command with enhanced features"
+    },
+    {
+      "kind": "function",
+      "name": "execute_command_with_recovery",
+      "line_start": 8667,
+      "line_end": 8880,
+      "summary": "Execute a command with intelligent error handling and recovery"
+    },
+    {
+      "kind": "function",
+      "name": "_rebuild_command_with_params",
+      "line_start": 8882,
+      "line_end": 8905,
+      "summary": "Rebuild command with new parameters"
+    },
+    {
+      "kind": "function",
+      "name": "_determine_operation_type",
+      "line_start": 8907,
+      "line_end": 8928,
+      "summary": "Determine operation type based on tool name"
+    },
+    {
+      "kind": "class",
+      "name": "FileOperationsManager",
+      "line_start": 8931,
+      "line_end": 9022,
+      "summary": "Handle file operations with security and validation"
+    },
+    {
+      "kind": "function",
+      "name": "health_check",
+      "line_start": 9030,
+      "line_end": 9140,
+      "summary": "Health check endpoint with comprehensive tool detection"
+    },
+    {
+      "kind": "function",
+      "name": "generic_command",
+      "line_start": 9143,
+      "line_end": 9163,
+      "summary": "Execute any command provided in the request with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "create_file",
+      "line_start": 9168,
+      "line_end": 9183,
+      "summary": "Create a new file"
+    },
+    {
+      "kind": "function",
+      "name": "modify_file",
+      "line_start": 9186,
+      "line_end": 9201,
+      "summary": "Modify an existing file"
+    },
+    {
+      "kind": "function",
+      "name": "delete_file",
+      "line_start": 9204,
+      "line_end": 9217,
+      "summary": "Delete a file or directory"
+    },
+    {
+      "kind": "function",
+      "name": "list_files",
+      "line_start": 9220,
+      "line_end": 9228,
+      "summary": "List files in a directory"
+    },
+    {
+      "kind": "function",
+      "name": "generate_payload",
+      "line_start": 9232,
+      "line_end": 9270,
+      "summary": "Generate large payloads for testing"
+    },
+    {
+      "kind": "function",
+      "name": "cache_stats",
+      "line_start": 9274,
+      "line_end": 9276,
+      "summary": "Get cache statistics"
+    },
+    {
+      "kind": "function",
+      "name": "clear_cache",
+      "line_start": 9279,
+      "line_end": 9284,
+      "summary": "Clear the cache"
+    },
+    {
+      "kind": "function",
+      "name": "get_telemetry",
+      "line_start": 9288,
+      "line_end": 9290,
+      "summary": "Get system telemetry"
+    },
+    {
+      "kind": "function",
+      "name": "list_processes",
+      "line_start": 9297,
+      "line_end": 9320,
+      "summary": "List all active processes"
+    },
+    {
+      "kind": "function",
+      "name": "get_process_status",
+      "line_start": 9323,
+      "line_end": 9351,
+      "summary": "Get status of a specific process"
+    },
+    {
+      "kind": "function",
+      "name": "terminate_process",
+      "line_start": 9354,
+      "line_end": 9373,
+      "summary": "Terminate a specific process"
+    },
+    {
+      "kind": "function",
+      "name": "pause_process",
+      "line_start": 9376,
+      "line_end": 9395,
+      "summary": "Pause a specific process"
+    },
+    {
+      "kind": "function",
+      "name": "resume_process",
+      "line_start": 9398,
+      "line_end": 9417,
+      "summary": "Resume a paused process"
+    },
+    {
+      "kind": "function",
+      "name": "process_dashboard",
+      "line_start": 9420,
+      "line_end": 9470,
+      "summary": "Get enhanced process dashboard with visual status using ModernVisualEngine"
+    },
+    {
+      "kind": "function",
+      "name": "create_vulnerability_card",
+      "line_start": 9473,
+      "line_end": 9491,
+      "summary": "Create a beautiful vulnerability card using ModernVisualEngine"
+    },
+    {
+      "kind": "function",
+      "name": "create_summary_report",
+      "line_start": 9494,
+      "line_end": 9513,
+      "summary": "Create a beautiful summary report using ModernVisualEngine"
+    },
+    {
+      "kind": "function",
+      "name": "format_tool_output",
+      "line_start": 9516,
+      "line_end": 9538,
+      "summary": "Format tool output using ModernVisualEngine"
+    },
+    {
+      "kind": "function",
+      "name": "analyze_target",
+      "line_start": 9545,
+      "line_end": 9569,
+      "summary": "Analyze target and create comprehensive profile using Intelligent Decision Engine"
+    },
+    {
+      "kind": "function",
+      "name": "select_optimal_tools",
+      "line_start": 9572,
+      "line_end": 9604,
+      "summary": "Select optimal tools based on target profile and objective"
+    },
+    {
+      "kind": "function",
+      "name": "optimize_tool_parameters",
+      "line_start": 9607,
+      "line_end": 9640,
+      "summary": "Optimize tool parameters based on target profile and context"
+    },
+    {
+      "kind": "function",
+      "name": "create_attack_chain",
+      "line_start": 9643,
+      "line_end": 9675,
+      "summary": "Create an intelligent attack chain based on target profile"
+    },
+    {
+      "kind": "function",
+      "name": "intelligent_smart_scan",
+      "line_start": 9678,
+      "line_end": 9827,
+      "summary": "Execute an intelligent scan using AI-driven tool selection and parameter optimization with parallel execution"
+    },
+    {
+      "kind": "function",
+      "name": "execute_nmap_scan",
+      "line_start": 9830,
+      "line_end": 9847,
+      "summary": "Execute nmap scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_gobuster_scan",
+      "line_start": 9849,
+      "line_end": 9862,
+      "summary": "Execute gobuster scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_nuclei_scan",
+      "line_start": 9864,
+      "line_end": 9881,
+      "summary": "Execute nuclei scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_nikto_scan",
+      "line_start": 9883,
+      "line_end": 9893,
+      "summary": "Execute nikto scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_sqlmap_scan",
+      "line_start": 9895,
+      "line_end": 9905,
+      "summary": "Execute sqlmap scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_ffuf_scan",
+      "line_start": 9907,
+      "line_end": 9923,
+      "summary": "Execute ffuf scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_feroxbuster_scan",
+      "line_start": 9925,
+      "line_end": 9937,
+      "summary": "Execute feroxbuster scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_katana_scan",
+      "line_start": 9939,
+      "line_end": 9949,
+      "summary": "Execute katana scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_httpx_scan",
+      "line_start": 9951,
+      "line_end": 9960,
+      "summary": "Execute httpx scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_wpscan_scan",
+      "line_start": 9962,
+      "line_end": 9972,
+      "summary": "Execute wpscan scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_dirsearch_scan",
+      "line_start": 9974,
+      "line_end": 9984,
+      "summary": "Execute dirsearch scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_arjun_scan",
+      "line_start": 9986,
+      "line_end": 9996,
+      "summary": "Execute arjun scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_paramspider_scan",
+      "line_start": 9998,
+      "line_end": 10008,
+      "summary": "Execute paramspider scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_dalfox_scan",
+      "line_start": 10010,
+      "line_end": 10020,
+      "summary": "Execute dalfox scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_amass_scan",
+      "line_start": 10022,
+      "line_end": 10032,
+      "summary": "Execute amass scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "execute_subfinder_scan",
+      "line_start": 10034,
+      "line_end": 10044,
+      "summary": "Execute subfinder scan with optimized parameters"
+    },
+    {
+      "kind": "function",
+      "name": "detect_technologies",
+      "line_start": 10047,
+      "line_end": 10097,
+      "summary": "Detect technologies and create technology-specific testing recommendations"
+    },
+    {
+      "kind": "function",
+      "name": "create_reconnaissance_workflow",
+      "line_start": 10104,
+      "line_end": 10139,
+      "summary": "Create comprehensive reconnaissance workflow for bug bounty hunting"
+    },
+    {
+      "kind": "function",
+      "name": "create_vulnerability_hunting_workflow",
+      "line_start": 10142,
+      "line_end": 10175,
+      "summary": "Create vulnerability hunting workflow prioritized by impact"
+    },
+    {
+      "kind": "function",
+      "name": "create_business_logic_workflow",
+      "line_start": 10178,
+      "line_end": 10206,
+      "summary": "Create business logic testing workflow"
+    },
+    {
+      "kind": "function",
+      "name": "create_osint_workflow",
+      "line_start": 10209,
+      "line_end": 10236,
+      "summary": "Create OSINT gathering workflow"
+    },
+    {
+      "kind": "function",
+      "name": "create_file_upload_testing",
+      "line_start": 10239,
+      "line_end": 10267,
+      "summary": "Create file upload vulnerability testing workflow"
+    },
+    {
+      "kind": "function",
+      "name": "create_comprehensive_bugbounty_assessment",
+      "line_start": 10270,
+      "line_end": 10326,
+      "summary": "Create comprehensive bug bounty assessment combining all workflows"
+    },
+    {
+      "kind": "function",
+      "name": "nmap",
+      "line_start": 10333,
+      "line_end": 10380,
+      "summary": "Execute nmap scan with enhanced logging, caching, and intelligent error handling"
+    },
+    {
+      "kind": "function",
+      "name": "gobuster",
+      "line_start": 10383,
+      "line_end": 10432,
+      "summary": "Execute gobuster with enhanced logging and intelligent error handling"
+    },
+    {
+      "kind": "function",
+      "name": "nuclei",
+      "line_start": 10435,
+      "line_end": 10488,
+      "summary": "Execute Nuclei vulnerability scanner with enhanced logging and intelligent error handling"
+    },
+    {
+      "kind": "function",
+      "name": "prowler",
+      "line_start": 10495,
+      "line_end": 10536,
+      "summary": "Execute Prowler for AWS security assessment"
+    },
+    {
+      "kind": "function",
+      "name": "trivy",
+      "line_start": 10539,
+      "line_end": 10580,
+      "summary": "Execute Trivy for container/filesystem vulnerability scanning"
+    },
+    {
+      "kind": "function",
+      "name": "scout_suite",
+      "line_start": 10587,
+      "line_end": 10624,
+      "summary": "Execute Scout Suite for multi-cloud security assessment"
+    },
+    {
+      "kind": "function",
+      "name": "cloudmapper",
+      "line_start": 10627,
+      "line_end": 10657,
+      "summary": "Execute CloudMapper for AWS network visualization and security analysis"
+    },
+    {
+      "kind": "function",
+      "name": "pacu",
+      "line_start": 10660,
+      "line_end": 10709,
+      "summary": "Execute Pacu for AWS exploitation framework"
+    },
+    {
+      "kind": "function",
+      "name": "kube_hunter",
+      "line_start": 10712,
+      "line_end": 10753,
+      "summary": "Execute kube-hunter for Kubernetes penetration testing"
+    },
+    {
+      "kind": "function",
+      "name": "kube_bench",
+      "line_start": 10756,
+      "line_end": 10789,
+      "summary": "Execute kube-bench for CIS Kubernetes benchmark checks"
+    },
+    {
+      "kind": "function",
+      "name": "docker_bench_security",
+      "line_start": 10792,
+      "line_end": 10822,
+      "summary": "Execute Docker Bench for Security for Docker security assessment"
+    },
+    {
+      "kind": "function",
+      "name": "clair",
+      "line_start": 10825,
+      "line_end": 10856,
+      "summary": "Execute Clair for container vulnerability analysis"
+    },
+    {
+      "kind": "function",
+      "name": "falco",
+      "line_start": 10859,
+      "line_end": 10889,
+      "summary": "Execute Falco for runtime security monitoring"
+    },
+    {
+      "kind": "function",
+      "name": "checkov",
+      "line_start": 10892,
+      "line_end": 10926,
+      "summary": "Execute Checkov for infrastructure as code security scanning"
+    },
+    {
+      "kind": "function",
+      "name": "terrascan",
+      "line_start": 10929,
+      "line_end": 10960,
+      "summary": "Execute Terrascan for infrastructure as code security scanning"
+    },
+    {
+      "kind": "function",
+      "name": "dirb",
+      "line_start": 10963,
+      "line_end": 10990,
+      "summary": "Execute dirb with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "nikto",
+      "line_start": 10993,
+      "line_end": 11019,
+      "summary": "Execute nikto with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "sqlmap",
+      "line_start": 11022,
+      "line_end": 11052,
+      "summary": "Execute sqlmap with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "metasploit",
+      "line_start": 11055,
+      "line_end": 11096,
+      "summary": "Execute metasploit module with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "hydra",
+      "line_start": 11099,
+      "line_end": 11148,
+      "summary": "Execute hydra with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "john",
+      "line_start": 11151,
+      "line_end": 11187,
+      "summary": "Execute john with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "wpscan",
+      "line_start": 11190,
+      "line_end": 11216,
+      "summary": "Execute wpscan with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "enum4linux",
+      "line_start": 11219,
+      "line_end": 11242,
+      "summary": "Execute enum4linux with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "ffuf",
+      "line_start": 11245,
+      "line_end": 11285,
+      "summary": "Execute FFuf web fuzzer with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "netexec",
+      "line_start": 11288,
+      "line_end": 11331,
+      "summary": "Execute NetExec (formerly CrackMapExec) with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "amass",
+      "line_start": 11334,
+      "line_end": 11366,
+      "summary": "Execute Amass for subdomain enumeration with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "hashcat",
+      "line_start": 11369,
+      "line_end": 11410,
+      "summary": "Execute Hashcat for password cracking with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "subfinder",
+      "line_start": 11413,
+      "line_end": 11447,
+      "summary": "Execute Subfinder for passive subdomain enumeration with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "smbmap",
+      "line_start": 11450,
+      "line_end": 11488,
+      "summary": "Execute SMBMap for SMB share enumeration with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "rustscan",
+      "line_start": 11495,
+      "line_end": 11528,
+      "summary": "Execute Rustscan for ultra-fast port scanning with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "masscan",
+      "line_start": 11531,
+      "line_end": 11571,
+      "summary": "Execute Masscan for high-speed Internet-scale port scanning with intelligent rate limiting"
+    },
+    {
+      "kind": "function",
+      "name": "nmap_advanced",
+      "line_start": 11574,
+      "line_end": 11626,
+      "summary": "Execute advanced Nmap scans with custom NSE scripts and optimized timing"
+    },
+    {
+      "kind": "function",
+      "name": "autorecon",
+      "line_start": 11629,
+      "line_end": 11662,
+      "summary": "Execute AutoRecon for comprehensive automated reconnaissance"
+    },
+    {
+      "kind": "function",
+      "name": "enum4linux_ng",
+      "line_start": 11665,
+      "line_end": 11717,
+      "summary": "Execute Enum4linux-ng for advanced SMB enumeration with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "rpcclient",
+      "line_start": 11720,
+      "line_end": 11761,
+      "summary": "Execute rpcclient for RPC enumeration with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "nbtscan",
+      "line_start": 11764,
+      "line_end": 11793,
+      "summary": "Execute nbtscan for NetBIOS name scanning with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "arp_scan",
+      "line_start": 11796,
+      "line_end": 11830,
+      "summary": "Execute arp-scan for network discovery with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "responder",
+      "line_start": 11833,
+      "line_end": 11872,
+      "summary": "Execute Responder for credential harvesting with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "volatility",
+      "line_start": 11875,
+      "line_end": 11914,
+      "summary": "Execute Volatility for memory forensics with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "msfvenom",
+      "line_start": 11917,
+      "line_end": 11959,
+      "summary": "Execute MSFVenom to generate payloads with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "gdb",
+      "line_start": 11966,
+      "line_end": 12012,
+      "summary": "Execute GDB for binary analysis and debugging with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "radare2",
+      "line_start": 12015,
+      "line_end": 12055,
+      "summary": "Execute Radare2 for binary analysis and reverse engineering with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "binwalk",
+      "line_start": 12058,
+      "line_end": 12090,
+      "summary": "Execute Binwalk for firmware and file analysis with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "ropgadget",
+      "line_start": 12093,
+      "line_end": 12123,
+      "summary": "Search for ROP gadgets in a binary using ROPgadget with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "checksec",
+      "line_start": 12126,
+      "line_end": 12148,
+      "summary": "Check security features of a binary with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "xxd",
+      "line_start": 12151,
+      "line_end": 12184,
+      "summary": "Create a hex dump of a file using xxd with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "strings",
+      "line_start": 12187,
+      "line_end": 12216,
+      "summary": "Extract strings from a binary file with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "objdump",
+      "line_start": 12219,
+      "line_end": 12253,
+      "summary": "Analyze a binary using objdump with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "ghidra",
+      "line_start": 12260,
+      "line_end": 12297,
+      "summary": "Execute Ghidra for advanced binary analysis and reverse engineering"
+    },
+    {
+      "kind": "function",
+      "name": "pwntools",
+      "line_start": 12300,
+      "line_end": 12372,
+      "summary": "Execute Pwntools for exploit development and automation"
+    },
+    {
+      "kind": "function",
+      "name": "one_gadget",
+      "line_start": 12375,
+      "line_end": 12398,
+      "summary": "Execute one_gadget to find one-shot RCE gadgets in libc"
+    },
+    {
+      "kind": "function",
+      "name": "libc_database",
+      "line_start": 12401,
+      "line_end": 12439,
+      "summary": "Execute libc-database for libc identification and offset lookup"
+    },
+    {
+      "kind": "function",
+      "name": "gdb_peda",
+      "line_start": 12442,
+      "line_end": 12501,
+      "summary": "Execute GDB with PEDA for enhanced debugging and exploitation"
+    },
+    {
+      "kind": "function",
+      "name": "angr",
+      "line_start": 12504,
+      "line_end": 12592,
+      "summary": "Execute angr for symbolic execution and binary analysis"
+    },
+    {
+      "kind": "function",
+      "name": "ropper",
+      "line_start": 12595,
+      "line_end": 12639,
+      "summary": "Execute ropper for advanced ROP/JOP gadget searching"
+    },
+    {
+      "kind": "function",
+      "name": "pwninit",
+      "line_start": 12642,
+      "line_end": 12676,
+      "summary": "Execute pwninit for CTF binary exploitation setup"
+    },
+    {
+      "kind": "function",
+      "name": "feroxbuster",
+      "line_start": 12683,
+      "line_end": 12711,
+      "summary": "Execute Feroxbuster for recursive content discovery with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "dotdotpwn",
+      "line_start": 12714,
+      "line_end": 12743,
+      "summary": "Execute DotDotPwn for directory traversal testing with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "xsser",
+      "line_start": 12746,
+      "line_end": 12776,
+      "summary": "Execute XSSer for XSS vulnerability testing with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "wfuzz",
+      "line_start": 12779,
+      "line_end": 12806,
+      "summary": "Execute Wfuzz for web application fuzzing with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "dirsearch",
+      "line_start": 12813,
+      "line_end": 12842,
+      "summary": "Execute Dirsearch for advanced directory and file discovery with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "katana",
+      "line_start": 12845,
+      "line_end": 12880,
+      "summary": "Execute Katana for next-generation crawling and spidering with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "gau",
+      "line_start": 12883,
+      "line_end": 12917,
+      "summary": "Execute Gau (Get All URLs) for URL discovery from multiple sources with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "waybackurls",
+      "line_start": 12920,
+      "line_end": 12950,
+      "summary": "Execute Waybackurls for historical URL discovery with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "arjun",
+      "line_start": 12953,
+      "line_end": 12989,
+      "summary": "Execute Arjun for HTTP parameter discovery with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "paramspider",
+      "line_start": 12992,
+      "line_end": 13023,
+      "summary": "Execute ParamSpider for parameter mining from web archives with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "x8",
+      "line_start": 13026,
+      "line_end": 13058,
+      "summary": "Execute x8 for hidden parameter discovery with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "jaeles",
+      "line_start": 13061,
+      "line_end": 13093,
+      "summary": "Execute Jaeles for advanced vulnerability scanning with custom signatures"
+    },
+    {
+      "kind": "function",
+      "name": "dalfox",
+      "line_start": 13096,
+      "line_end": 13138,
+      "summary": "Execute Dalfox for advanced XSS vulnerability scanning with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "httpx",
+      "line_start": 13141,
+      "line_end": 13188,
+      "summary": "Execute httpx for fast HTTP probing and technology detection"
+    },
+    {
+      "kind": "function",
+      "name": "anew",
+      "line_start": 13191,
+      "line_end": 13217,
+      "summary": "Execute anew for appending new lines to files (useful for data processing)"
+    },
+    {
+      "kind": "function",
+      "name": "qsreplace",
+      "line_start": 13220,
+      "line_end": 13243,
+      "summary": "Execute qsreplace for query string parameter replacement"
+    },
+    {
+      "kind": "function",
+      "name": "uro",
+      "line_start": 13246,
+      "line_end": 13276,
+      "summary": "Execute uro for filtering out similar URLs"
+    },
+    {
+      "kind": "class",
+      "name": "HTTPTestingFramework",
+      "line_start": 13286,
+      "line_end": 13626,
+      "summary": "Advanced HTTP testing framework as Burp Suite alternative"
+    },
+    {
+      "kind": "class",
+      "name": "BrowserAgent",
+      "line_start": 13628,
+      "line_end": 14038,
+      "summary": "AI-powered browser agent for web application testing and inspection"
+    },
+    {
+      "kind": "function",
+      "name": "http_framework_endpoint",
+      "line_start": 14045,
+      "line_end": 14138,
+      "summary": "Enhanced HTTP testing framework (Burp Suite alternative)"
+    },
+    {
+      "kind": "function",
+      "name": "browser_agent_endpoint",
+      "line_start": 14141,
+      "line_end": 14227,
+      "summary": "AI-powered browser agent for web application inspection"
+    },
+    {
+      "kind": "function",
+      "name": "burpsuite_alternative",
+      "line_start": 14230,
+      "line_end": 14321,
+      "summary": "Comprehensive Burp Suite alternative combining HTTP framework and browser agent"
+    },
+    {
+      "kind": "function",
+      "name": "zap",
+      "line_start": 14324,
+      "line_end": 14371,
+      "summary": "Execute OWASP ZAP with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "wafw00f",
+      "line_start": 14374,
+      "line_end": 14400,
+      "summary": "Execute wafw00f to identify and fingerprint WAF products with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "fierce",
+      "line_start": 14403,
+      "line_end": 14433,
+      "summary": "Execute fierce for DNS reconnaissance with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "dnsenum",
+      "line_start": 14436,
+      "line_end": 14470,
+      "summary": "Execute dnsenum for DNS enumeration with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "install_python_package",
+      "line_start": 14474,
+      "line_end": 14501,
+      "summary": "Install a Python package in a virtual environment"
+    },
+    {
+      "kind": "function",
+      "name": "execute_python_script",
+      "line_start": 14504,
+      "line_end": 14539,
+      "summary": "Execute a Python script in a virtual environment"
+    },
+    {
+      "kind": "class",
+      "name": "AIPayloadGenerator",
+      "line_start": 14545,
+      "line_end": 14749,
+      "summary": "AI-powered payload generation system with contextual intelligence"
+    },
+    {
+      "kind": "function",
+      "name": "ai_generate_payload",
+      "line_start": 14755,
+      "line_end": 14782,
+      "summary": "Generate AI-powered contextual payloads for security testing"
+    },
+    {
+      "kind": "function",
+      "name": "ai_test_payload",
+      "line_start": 14785,
+      "line_end": 14840,
+      "summary": "Test generated payload against target with AI analysis"
+    },
+    {
+      "kind": "function",
+      "name": "api_fuzzer",
+      "line_start": 14847,
+      "line_end": 14901,
+      "summary": "Advanced API endpoint fuzzing with intelligent parameter discovery"
+    },
+    {
+      "kind": "function",
+      "name": "graphql_scanner",
+      "line_start": 14904,
+      "line_end": 15008,
+      "summary": "Advanced GraphQL security scanning and introspection"
+    },
+    {
+      "kind": "function",
+      "name": "jwt_analyzer",
+      "line_start": 15011,
+      "line_end": 15126,
+      "summary": "Advanced JWT token analysis and vulnerability testing"
+    },
+    {
+      "kind": "function",
+      "name": "api_schema_analyzer",
+      "line_start": 15129,
+      "line_end": 15234,
+      "summary": "Analyze API schemas and identify potential security issues"
+    },
+    {
+      "kind": "function",
+      "name": "volatility3",
+      "line_start": 15241,
+      "line_end": 15278,
+      "summary": "Execute Volatility3 for advanced memory forensics with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "foremost",
+      "line_start": 15281,
+      "line_end": 15318,
+      "summary": "Execute Foremost for file carving with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "steghide",
+      "line_start": 15321,
+      "line_end": 15367,
+      "summary": "Execute Steghide for steganography analysis with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "exiftool",
+      "line_start": 15370,
+      "line_end": 15406,
+      "summary": "Execute ExifTool for metadata extraction with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "hashpump",
+      "line_start": 15409,
+      "line_end": 15438,
+      "summary": "Execute HashPump for hash length extension attacks with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "hakrawler",
+      "line_start": 15445,
+      "line_end": 15495,
+      "summary": "Execute Hakrawler for web endpoint discovery with enhanced logging"
+    },
+    {
+      "kind": "function",
+      "name": "cve_monitor",
+      "line_start": 15502,
+      "line_end": 15553,
+      "summary": "Monitor CVE databases for new vulnerabilities with AI analysis"
+    },
+    {
+      "kind": "function",
+      "name": "exploit_generate",
+      "line_start": 15556,
+      "line_end": 15626,
+      "summary": "Generate exploits from vulnerability data using AI"
+    },
+    {
+      "kind": "function",
+      "name": "discover_attack_chains",
+      "line_start": 15629,
+      "line_end": 15703,
+      "summary": "Discover multi-stage attack possibilities"
+    },
+    {
+      "kind": "function",
+      "name": "threat_intelligence_feeds",
+      "line_start": 15706,
+      "line_end": 15838,
+      "summary": "Aggregate and correlate threat intelligence from multiple sources"
+    },
+    {
+      "kind": "function",
+      "name": "zero_day_research",
+      "line_start": 15841,
+      "line_end": 15977,
+      "summary": "Automated zero-day vulnerability research using AI analysis"
+    },
+    {
+      "kind": "function",
+      "name": "advanced_payload_generation",
+      "line_start": 15980,
+      "line_end": 16115,
+      "summary": "Generate advanced payloads with AI-powered evasion techniques"
+    },
+    {
+      "kind": "function",
+      "name": "create_ctf_challenge_workflow",
+      "line_start": 16122,
+      "line_end": 16159,
+      "summary": "Create specialized workflow for CTF challenge"
+    },
+    {
+      "kind": "function",
+      "name": "auto_solve_ctf_challenge",
+      "line_start": 16162,
+      "line_end": 16199,
+      "summary": "Attempt to automatically solve a CTF challenge"
+    },
+    {
+      "kind": "function",
+      "name": "create_ctf_team_strategy",
+      "line_start": 16202,
+      "line_end": 16239,
+      "summary": "Create optimal team strategy for CTF competition"
+    },
+    {
+      "kind": "function",
+      "name": "suggest_ctf_tools",
+      "line_start": 16242,
+      "line_end": 16276,
+      "summary": "Suggest optimal tools for CTF challenge based on description and category"
+    },
+    {
+      "kind": "function",
+      "name": "ctf_cryptography_solver",
+      "line_start": 16279,
+      "line_end": 16374,
+      "summary": "Advanced cryptography challenge solver with multiple attack methods"
+    },
+    {
+      "kind": "function",
+      "name": "ctf_forensics_analyzer",
+      "line_start": 16377,
+      "line_end": 16517,
+      "summary": "Advanced forensics challenge analyzer with multiple investigation techniques"
+    },
+    {
+      "kind": "function",
+      "name": "ctf_binary_analyzer",
+      "line_start": 16520,
+      "line_end": 16693,
+      "summary": "Advanced binary analysis for reverse engineering and pwn challenges"
+    },
+    {
+      "kind": "function",
+      "name": "execute_command_async",
+      "line_start": 16700,
+      "line_end": 16724,
+      "summary": "Execute command asynchronously using enhanced process management"
+    },
+    {
+      "kind": "function",
+      "name": "get_async_task_result",
+      "line_start": 16727,
+      "line_end": 16745,
+      "summary": "Get result of asynchronous task"
+    },
+    {
+      "kind": "function",
+      "name": "get_process_pool_stats",
+      "line_start": 16748,
+      "line_end": 16762,
+      "summary": "Get process pool statistics and performance metrics"
+    },
+    {
+      "kind": "function",
+      "name": "get_cache_stats",
+      "line_start": 16765,
+      "line_end": 16779,
+      "summary": "Get advanced cache statistics"
+    },
+    {
+      "kind": "function",
+      "name": "clear_process_cache",
+      "line_start": 16782,
+      "line_end": 16796,
+      "summary": "Clear the advanced cache"
+    },
+    {
+      "kind": "function",
+      "name": "get_resource_usage",
+      "line_start": 16799,
+      "line_end": 16815,
+      "summary": "Get current system resource usage and trends"
+    },
+    {
+      "kind": "function",
+      "name": "get_performance_dashboard",
+      "line_start": 16818,
+      "line_end": 16848,
+      "summary": "Get performance dashboard data"
+    },
+    {
+      "kind": "function",
+      "name": "terminate_process_gracefully",
+      "line_start": 16851,
+      "line_end": 16877,
+      "summary": "Terminate process with graceful degradation"
+    },
+    {
+      "kind": "function",
+      "name": "configure_auto_scaling",
+      "line_start": 16880,
+      "line_end": 16903,
+      "summary": "Configure auto-scaling settings"
+    },
+    {
+      "kind": "function",
+      "name": "manual_scale_pool",
+      "line_start": 16906,
+      "line_end": 16947,
+      "summary": "Manually scale the process pool"
+    },
+    {
+      "kind": "function",
+      "name": "process_health_check",
+      "line_start": 16950,
+      "line_end": 17039,
+      "summary": "Comprehensive health check of the process management system"
+    },
+    {
+      "kind": "function",
+      "name": "get_error_statistics",
+      "line_start": 17050,
+      "line_end": 17061,
+      "summary": "Get error handling statistics"
+    },
+    {
+      "kind": "function",
+      "name": "test_error_recovery",
+      "line_start": 17064,
+      "line_end": 17107,
+      "summary": "Test error recovery system with simulated failures"
+    },
+    {
+      "kind": "function",
+      "name": "get_fallback_chains",
+      "line_start": 17110,
+      "line_end": 17135,
+      "summary": "Get available fallback tool chains"
+    },
+    {
+      "kind": "function",
+      "name": "execute_with_recovery_endpoint",
+      "line_start": 17138,
+      "line_end": 17168,
+      "summary": "Execute a command with intelligent error handling and recovery"
+    },
+    {
+      "kind": "function",
+      "name": "classify_error_endpoint",
+      "line_start": 17171,
+      "line_end": 17200,
+      "summary": "Classify an error message"
+    },
+    {
+      "kind": "function",
+      "name": "get_parameter_adjustments",
+      "line_start": 17203,
+      "line_end": 17233,
+      "summary": "Get parameter adjustments for a tool and error type"
+    },
+    {
+      "kind": "function",
+      "name": "get_alternative_tools",
+      "line_start": 17236,
+      "line_end": 17256,
+      "summary": "Get alternative tools for a given tool"
+    }
+  ],
+  "mcp_components": [
+    {
+      "kind": "class",
+      "name": "HexForgeColors",
+      "line_start": 31,
+      "line_end": 92,
+      "summary": "Enhanced color palette matching the server's ModernVisualEngine.COLORS"
+    },
+    {
+      "kind": "class",
+      "name": "ColoredFormatter",
+      "line_start": 97,
+      "line_end": 122,
+      "summary": "Enhanced formatter with colors and emojis for MCP client - matches server styling"
+    },
+    {
+      "kind": "class",
+      "name": "HexForgeClient",
+      "line_start": 147,
+      "line_end": 265,
+      "summary": "Enhanced client for communicating with the HexForge AI API Server"
+    },
+    {
+      "kind": "function",
+      "name": "setup_mcp_server",
+      "line_start": 267,
+      "line_end": 5414,
+      "summary": "Set up the MCP server with all enhanced tool functions"
+    },
+    {
+      "kind": "function",
+      "name": "parse_args",
+      "line_start": 5416,
+      "line_end": 5424,
+      "summary": "Parse command line arguments."
+    },
+    {
+      "kind": "function",
+      "name": "main",
+      "line_start": 5426,
+      "line_end": 5467,
+      "summary": "Main entry point for the MCP server."
+    }
+  ]
+}
