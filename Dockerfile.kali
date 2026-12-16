@@ -1,11 +1,13 @@
 # Full HexForge backend image with the Kali Linux external toolchain.
 # Build:  docker build -f Dockerfile.kali -t hexforge-kali .
-# Run:    docker run --rm -p 8888:8888 hexforge-kali
+# Run:    docker run -d --name hexforge -p 127.0.0.1:8899:8899 hexforge-kali
+# MCP:    docker exec -i hexforge python3 -m hexforge.mcp_server --server http://127.0.0.1:8899
 FROM kalilinux/kali-rolling
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    HEXFORGE_PORT=8899
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 python3-pip python3-venv curl ca-certificates \
@@ -18,7 +20,11 @@ WORKDIR /app
 # reported but do not abort the build).
 RUN bash tools/install_kali.sh
 
-RUN python3 -m pip install --break-system-packages --no-cache-dir -r requirements.txt
+# Install HexForge and its Python dependencies into the system interpreter so
+# `docker exec ... python3 -m hexforge.mcp_server` works without extra setup.
+RUN python3 -m pip install --break-system-packages --no-cache-dir .
 
-EXPOSE 8888
-CMD ["python3", "-m", "hexforge", "server", "--port", "8888"]
+EXPOSE 8899
+HEALTHCHECK --interval=30s --timeout=20s --start-period=30s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8899/health >/dev/null || exit 1
+CMD ["python3", "-m", "hexforge", "server", "--port", "8899"]

@@ -264,17 +264,19 @@ class HexForgeClient:
         """
         return self.safe_get("health")
 
-def setup_mcp_server(hexforge_client: HexForgeClient) -> FastMCP:
+def setup_mcp_server(hexforge_client: HexForgeClient, host: str = "127.0.0.1", port: int = 8000) -> FastMCP:
     """
     Set up the MCP server with all enhanced tool functions
 
     Args:
         hexforge_client: Initialized HexForgeClient
+        host: Bind address when running an HTTP/SSE MCP transport
+        port: Bind port when running an HTTP/SSE MCP transport
 
     Returns:
         Configured FastMCP instance
     """
-    mcp = FastMCP("hexforge-ai-mcp")
+    mcp = FastMCP("hexforge-ai-mcp", host=host, port=port)
 
     # ============================================================================
     # CORE NETWORK SCANNING TOOLS
@@ -5420,6 +5422,12 @@ def parse_args():
                       help=f"HexForge AI API server URL (default: {DEFAULT_HEXFORGE_SERVER})")
     parser.add_argument("--timeout", type=int, default=DEFAULT_REQUEST_TIMEOUT,
                       help=f"Request timeout in seconds (default: {DEFAULT_REQUEST_TIMEOUT})")
+    parser.add_argument("--transport", choices=["stdio", "sse", "streamable-http"], default="stdio",
+                      help="MCP transport (default: stdio; use streamable-http/sse for remote URL access)")
+    parser.add_argument("--host", type=str, default="127.0.0.1",
+                      help="Bind address for sse/streamable-http transport (default: 127.0.0.1)")
+    parser.add_argument("--port", type=int, default=8000,
+                      help="Bind port for sse/streamable-http transport (default: 8000)")
     parser.add_argument("--debug", action="store_true", help="Enable debug logging")
     return parser.parse_args()
 
@@ -5456,10 +5464,11 @@ def main():
                     logger.warning(f"❌ Missing tools: {', '.join(missing_tools[:5])}{'...' if len(missing_tools) > 5 else ''}")
 
         # Set up and run the MCP server
-        mcp = setup_mcp_server(hexforge_client)
+        mcp = setup_mcp_server(hexforge_client, host=args.host, port=args.port)
         logger.info("🚀 Starting HexForge AI MCP server")
+        logger.info(f"🚚 MCP transport: {args.transport} (host={args.host}, port={args.port})")
         logger.info("🤖 Ready to serve AI agents with enhanced cybersecurity capabilities")
-        mcp.run()
+        mcp.run(transport=args.transport)
     except Exception as e:
         logger.error(f"💥 Error starting MCP server: {str(e)}")
         import traceback

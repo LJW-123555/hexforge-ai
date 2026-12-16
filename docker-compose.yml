@@ -1,0 +1,17 @@
+services:
+  hexforge:
+    build:
+      context: .
+      dockerfile: Dockerfile.kali
+    image: hexforge-kali:latest
+    container_name: hexforge
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8899:8899"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8899/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 20s
+      start_period: 30s
+      retries: 3

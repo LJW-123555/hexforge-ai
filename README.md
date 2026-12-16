@@ -10,7 +10,7 @@ HexForge AI 提供完整的 HTTP 服务端、MCP 客户端与工具包装器，�
 - **307 份逐工具/逐路由源码文件**：[`hexforge/sources/mcp_tools`](hexforge/sources/mcp_tools)（151）与 [`hexforge/sources/http_routes`](hexforge/sources/http_routes)（156）
 - **可检索目录**：`hexforge catalog`、`hexforge show`、[`hexforge/data/catalog.json`](hexforge/data/catalog.json)
 
-> 定位：这是完整可运行、可安装的实现，不是只包含“目录元数据”的壳项目。两个核心文件与全部提取源码都在仓库与安装包内。每个外部扫描器/工具仍需本机自行安装对应二进制或 Python 包。
+> 定位：这是完整可运行、可安装的实现，不是只包含“目录元数据”的壳项目。两个核心文件与全部提取源码都在仓库与安装包内。外部扫描器/工具需要在目标运行环境中安装对应二进制或 Python 包。
 
 ## 快速开始
 
@@ -60,6 +60,16 @@ hexforge --version
 }
 ```
 
+## 部署到 Kali / Docker / WSL（Windows 端只保留连接器）
+
+HexForge 的 API 和 MCP 可以完全运行在 Linux 环境中；Windows 本机只通过 `wsl.exe`、`docker exec -i` 或 `ssh` 启动远程 stdio 进程，无需在 Windows 安装 HexForge 或 Python 包：
+
+- **WSL**：`wsl -d Ubuntu-24.04 -u root -- bash deploy/wsl/install.sh /path/to/hexforge-ai`，MCP 配置使用 `/opt/hexforge/run-mcp.sh`（自动启动 WSL 内 API）。
+- **Docker**：`docker compose up -d --build`，MCP 配置使用 `docker exec -i hexforge python3 -m hexforge.mcp_server --server http://127.0.0.1:8899`。
+- **Kali 虚拟机**：`sudo bash deploy/kali/install.sh /path/to/hexforge-ai` 安装 systemd 服务，MCP 配置使用 `ssh -T kali@KALI_IP /opt/hexforge/hexforge-mcp`。
+
+完整的安装步骤、Trae `mcp.json` 示例、远程 Docker 主机/SSH 端口转发和 Streamable HTTP 模式见 **[deploy/README.md](deploy/README.md)**。`hexforge.mcp_server` 也新增 `--transport streamable-http|sse`、`--host`、`--port` 参数，适合支持远程 URL 的 MCP 客户端。
+
 ## 补全外部工具
 
 HexForge 的服务端/MCP/源码索引本身可直接运行；实际检测依赖 PATH 中的外部工具。仓库提供 Windows 原生脚本、Windows/WSL 联动脚本与 Kali 脚本：
@@ -78,13 +88,15 @@ wsl -d Ubuntu-24.04 -u root -- bash /mnt/f/.../hexforge/tools/install_wsl_extras
 powershell -ExecutionPolicy Bypass -File tools\sync_wsl_shims.ps1 -Distro Ubuntu-24.04
 # 或使用 Kali Linux / 容器镜像
 sudo bash tools/install_kali.sh
+docker compose up -d --build
+# 或手动构建/运行（API 端口 8899）：
 docker build -f Dockerfile.kali -t hexforge-kali .
-docker run --rm -p 8888:8888 hexforge-kali
+docker run -d --name hexforge -p 127.0.0.1:8899:8899 hexforge-kali
 ```
 
 Windows 脚本安装 ProjectDiscovery 全家桶（nuclei、httpx、katana、subfinder、dnsx、naabu 等）、gobuster、ffuf、feroxbuster、dalfox、gau、waybackurls、anew、qsreplace、trivy、terrascan、amass、rustscan、x8、radare2、dirsearch、nmap、testdisk/photorec、nikto、hashcat 等；WSL 脚本补全 Linux 侧网络/无线/Web/取证/密码/Kubernetes/云工具、Python venv 包（fierce、autorecon、checkov、angr、volatility3、kube-hunter、ropper、ropgadget、pwntools、prowler、scoutsuite 等）、Ruby gems、theHarvester、spiderfoot、sherlock、xsser、recon-ng、nxc 等；`install_wsl_extras.sh` 再安装 Falco、Clair、Ghidra、ZAP、Metasploit、Kismet、Burp 和 Maltego。桌面应用 Postman、Insomnia、Bulk Extractor 通过同目录的启动器中转。`tools/` 还内置 5 个可直接运行的辅助 CLI（api-schema-analyzer、graphql-scanner、hash-identifier、have-i-been-pwned、jwt-analyzer），并对元工具（如 exploit-db→searchsploit、sleuthkit→fls、censys-cli→censys、shodan-cli→shodan）建立包装器。
 
-参考工作站上安装完成后 `/health` 为 124/124，全部 124 个唯一被跟踪命令都可被 `shutil.which` 发现（原 127 个分类条目含 3 个重复工具名，已去重）；GUI 应用仍需 WSLg/桌面会话，Clair、Falco、Kismet 等服务器工具仍需配置或无线硬件后才能实际执行扫描。若本机已有其它服务占用 8888（例如旧 HexStrike），启动 HexForge 时改用 `--port 8899`，MCP 使用 `--server http://127.0.0.1:8899`。
+Windows 工作站安装完成后 `/health` 为 124/124，全部 124 个唯一被跟踪命令都可被 `shutil.which` 发现（原 127 个分类条目含 3 个重复工具名，已去重）；Ubuntu 24.04 WSL 实测部署后为 120/124（差 Bulk Extractor、Insomnia、Postman、ScoutSuite：前三项依赖 snap 或桌面 GUI，ScoutSuite 为可选重型云审计依赖），API 与 MCP stdio 握手已实测。GUI 应用仍需 WSLg/桌面会话，Clair、Falco、Kismet 等服务器工具仍需配置或无线硬件后才能实际执行扫描。若本机已有其它服务占用 8888（例如旧 HexStrike），启动 HexForge 时改用 `--port 8899`，MCP 使用 `--server http://127.0.0.1:8899`。
 
 启动服务后用 `curl -s http://127.0.0.1:8899/health` 查看 `total_tools_available` 与 `tools_status`。
 
@@ -154,6 +166,13 @@ hexforge-ai/
 │   ├── install_windows.py     # Windows 工具下载/解压/CLI shim 脚本
 │   ├── install_kali.sh        # Kali/WSL apt + pip 工具链脚本
 │   └── README.md              # 工具补全与验证说明
+├── deploy/
+│   ├── README.md              # Kali / Docker / WSL 一体化部署指南
+│   ├── wsl/install.sh         # WSL 内安装 API + MCP 启动器
+│   ├── wsl/start-api.sh       # WSL 后台启动 API
+│   ├── wsl/run-mcp.sh         # WSL MCP stdio 桥接
+│   └── kali/install.sh        # Kali VM/裸机安装与 systemd 服务
+├── docker-compose.yml         # Docker 部署
 ├── Dockerfile.kali            # 带 Kali 工具链的后端镜像
 ├── docs/
 │   ├── MCP_TOOLS.md           # MCP 工具与端点索引
