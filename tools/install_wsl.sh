@@ -108,5 +108,6 @@ EOF
 [ -d "$TOOLS/libc-database" ] && write_wrapper libc-database 'cd /opt/hexforge-tools/libc-database && case "$1" in find|get|identify|add|download|dump) t=$1; shift; exec ./$t "$@";; *) exec ./find "$@";; esac'
 [ -d "$TOOLS/hashcat-utils/bin" ] && write_wrapper hashcat-utils 'if [ $# -gt 0 ] && [ -x /opt/hexforge-tools/hashcat-utils/bin/$1 ]; then t=$1; shift; exec /opt/hexforge-tools/hashcat-utils/bin/$t "$@"; fi; ls /opt/hexforge-tools/hashcat-utils/bin'
 
-# The full toolchain is surfaced through the WSL_* wrapper list in tools/sync_wsl_shims.ps1.
-echo "WSL tool provisioning finished. Install Windows .cmd shims with tools/sync_wsl_shims.ps1."
+# Large desktop/server extras (Clair, Ghidra, ZAP, Burp, Metasploit, Falco,
+# Kismet, Maltego) are installed by tools/install_wsl_extras.sh.
+echo "WSL tool provisioning finished. Run tools/install_wsl_extras.sh for GUI/server extras, then install Windows .cmd shims with tools/sync_wsl_shims.ps1."

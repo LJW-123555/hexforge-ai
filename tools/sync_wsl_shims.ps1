@@ -11,16 +11,16 @@ New-Item -ItemType Directory -Force -Path $ToolsDir | Out-Null
 
 $commands = @(
     "aircrack-ng","aireplay-ng","airmon-ng","airodump-ng","angr","arp-scan","autopsy",
-    "autorecon","binwalk","checkov","checksec","curl","dirb","dnsenum","dotdotpwn",
-    "enum4linux","enum4linux-ng","evil-winrm","exiftool","feroxbuster","ffuf","fierce",
-    "foremost","gau","gdb","gobuster","hakrawler","hashcat","hashcat-utils","hashpump",
-    "httpx","hydra","jaeles","john","kube-bench","kube-hunter","libc-database","masscan",
-    "medusa","nbtscan","nikto","nmap","nuclei","objdump","one-gadget","ophcrack","outguess",
+    "autorecon","binwalk","burpsuite","checkov","checksec","clair","curl","dirb","dnsenum","dotdotpwn",
+    "enum4linux","enum4linux-ng","evil-winrm","exiftool","falco","feroxbuster","ffuf","fierce",
+    "foremost","gau","gdb","ghidra","gobuster","hakrawler","hashcat","hashcat-utils","hashpump",
+    "httpx","hydra","jaeles","john","kismet","kube-bench","kube-hunter","libc-database","maltego","masscan",
+    "medusa","metasploit","msfconsole","msfvenom","nbtscan","nikto","nmap","nuclei","objdump","one-gadget","ophcrack","outguess",
     "paramspider","patator","photorec","prowler","pwninit","pwntools","radare2","recon-ng",
     "responder","ropgadget","ropper","rpcclient","rustscan","scalpel","scout","scout-suite",
     "searchsploit","sherlock","smbmap","social-analyzer","spiderfoot","sqlmap","steghide",
     "stegsolve","subfinder","tcpdump","testdisk","theharvester","tshark","vol","volatility",
-    "volatility3","waybackurls","wfuzz","wireshark","wpscan","xsser","zsteg"
+    "volatility3","waybackurls","wfuzz","wireshark","wpscan","xsser","zaproxy","zsteg"
 )
 $script = ($commands | ForEach-Object { "command -v '$_' >/dev/null 2>&1 && echo '$_'" }) -join "`n"
 $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($script))

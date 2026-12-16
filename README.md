@@ -74,6 +74,7 @@ $env:PATH = "$env:APPDATA\Python\Python312\Scripts;$env:PATH"
 ```bash
 # 在 Ubuntu 24.04 WSL 内执行，然后回到 Windows 生成 .cmd 包装器
 wsl -d Ubuntu-24.04 -u root -- bash /mnt/f/.../hexforge/tools/install_wsl.sh
+wsl -d Ubuntu-24.04 -u root -- bash /mnt/f/.../hexforge/tools/install_wsl_extras.sh
 powershell -ExecutionPolicy Bypass -File tools\sync_wsl_shims.ps1 -Distro Ubuntu-24.04
 # 或使用 Kali Linux / 容器镜像
 sudo bash tools/install_kali.sh
@@ -81,9 +82,9 @@ docker build -f Dockerfile.kali -t hexforge-kali .
 docker run --rm -p 8888:8888 hexforge-kali
 ```
 
-Windows 脚本安装 ProjectDiscovery 全家桶（nuclei、httpx、katana、subfinder、dnsx、naabu 等）、gobuster、ffuf、feroxbuster、dalfox、gau、waybackurls、anew、qsreplace、trivy、terrascan、amass、rustscan、x8、radare2、dirsearch、nmap、testdisk/photorec、nikto、hashcat 等；WSL 脚本补全 Linux 侧网络/无线/Web/取证/密码/Kubernetes/云工具、Python venv 包（fierce、autorecon、checkov、angr、volatility3、kube-hunter、ropper、ropgadget、pwntools、prowler、scoutsuite 等）、Ruby gems、theHarvester、spiderfoot、sherlock、xsser、recon-ng、nxc 等。`tools/` 还内置 5 个可直接运行的辅助 CLI（api-schema-analyzer、graphql-scanner、hash-identifier、have-i-been-pwned、jwt-analyzer），并对元工具（如 exploit-db→searchsploit、sleuthkit→fls、censys-cli→censys、shodan-cli→shodan）建立包装器。
+Windows 脚本安装 ProjectDiscovery 全家桶（nuclei、httpx、katana、subfinder、dnsx、naabu 等）、gobuster、ffuf、feroxbuster、dalfox、gau、waybackurls、anew、qsreplace、trivy、terrascan、amass、rustscan、x8、radare2、dirsearch、nmap、testdisk/photorec、nikto、hashcat 等；WSL 脚本补全 Linux 侧网络/无线/Web/取证/密码/Kubernetes/云工具、Python venv 包（fierce、autorecon、checkov、angr、volatility3、kube-hunter、ropper、ropgadget、pwntools、prowler、scoutsuite 等）、Ruby gems、theHarvester、spiderfoot、sherlock、xsser、recon-ng、nxc 等；`install_wsl_extras.sh` 再安装 Falco、Clair、Ghidra、ZAP、Metasploit、Kismet、Burp 和 Maltego。桌面应用 Postman、Insomnia、Bulk Extractor 通过同目录的启动器中转。`tools/` 还内置 5 个可直接运行的辅助 CLI（api-schema-analyzer、graphql-scanner、hash-identifier、have-i-been-pwned、jwt-analyzer），并对元工具（如 exploit-db→searchsploit、sleuthkit→fls、censys-cli→censys、shodan-cli→shodan）建立包装器。
 
-参考工作站上安装完成后 `/health` 为 111/127；剩余 13 项是 GUI/商业应用或需内核/容器服务的工具（burpsuite、postman、insomnia、maltego、ghidra、zaproxy、metasploit、msfconsole、msfvenom、kismet、bulk-extractor、clair、falco），在 [tools/README.md](tools/README.md) 中列出手动安装入口。若本机已有其它服务占用 8888（例如旧 HexStrike），启动 HexForge 时改用 `--port 8899`，MCP 使用 `--server http://127.0.0.1:8899`。
+参考工作站上安装完成后 `/health` 为 124/124，全部 124 个唯一被跟踪命令都可被 `shutil.which` 发现（原 127 个分类条目含 3 个重复工具名，已去重）；GUI 应用仍需 WSLg/桌面会话，Clair、Falco、Kismet 等服务器工具仍需配置或无线硬件后才能实际执行扫描。若本机已有其它服务占用 8888（例如旧 HexStrike），启动 HexForge 时改用 `--port 8899`，MCP 使用 `--server http://127.0.0.1:8899`。
 
 启动服务后用 `curl -s http://127.0.0.1:8899/health` 查看 `total_tools_available` 与 `tools_status`。
 
