@@ -60,6 +60,33 @@ hexforge --version
 }
 ```
 
+## 补全外部工具
+
+HexForge 的服务端/MCP/源码索引本身可直接运行；实际检测依赖 PATH 中的外部工具。仓库提供 Windows 原生脚本、Windows/WSL 联动脚本与 Kali 脚本：
+
+```powershell
+# Windows：下载固定版本发行包并安装跨平台 Python CLI
+python tools/install_windows.py --tools-dir "$env:USERPROFILE\.hexforge\bin"
+$env:PATH = "$env:USERPROFILE\.hexforge\bin;$env:PATH"
+$env:PATH = "$env:APPDATA\Python\Python312\Scripts;$env:PATH"
+```
+
+```bash
+# 在 Ubuntu 24.04 WSL 内执行，然后回到 Windows 生成 .cmd 包装器
+wsl -d Ubuntu-24.04 -u root -- bash /mnt/f/.../hexforge/tools/install_wsl.sh
+powershell -ExecutionPolicy Bypass -File tools\sync_wsl_shims.ps1 -Distro Ubuntu-24.04
+# 或使用 Kali Linux / 容器镜像
+sudo bash tools/install_kali.sh
+docker build -f Dockerfile.kali -t hexforge-kali .
+docker run --rm -p 8888:8888 hexforge-kali
+```
+
+Windows 脚本安装 ProjectDiscovery 全家桶（nuclei、httpx、katana、subfinder、dnsx、naabu 等）、gobuster、ffuf、feroxbuster、dalfox、gau、waybackurls、anew、qsreplace、trivy、terrascan、amass、rustscan、x8、radare2、dirsearch、nmap、testdisk/photorec、nikto、hashcat 等；WSL 脚本补全 Linux 侧网络/无线/Web/取证/密码/Kubernetes/云工具、Python venv 包（fierce、autorecon、checkov、angr、volatility3、kube-hunter、ropper、ropgadget、pwntools、prowler、scoutsuite 等）、Ruby gems、theHarvester、spiderfoot、sherlock、xsser、recon-ng、nxc 等。`tools/` 还内置 5 个可直接运行的辅助 CLI（api-schema-analyzer、graphql-scanner、hash-identifier、have-i-been-pwned、jwt-analyzer），并对元工具（如 exploit-db→searchsploit、sleuthkit→fls、censys-cli→censys、shodan-cli→shodan）建立包装器。
+
+参考工作站上安装完成后 `/health` 为 111/127；剩余 13 项是 GUI/商业应用或需内核/容器服务的工具（burpsuite、postman、insomnia、maltego、ghidra、zaproxy、metasploit、msfconsole、msfvenom、kismet、bulk-extractor、clair、falco），在 [tools/README.md](tools/README.md) 中列出手动安装入口。若本机已有其它服务占用 8888（例如旧 HexStrike），启动 HexForge 时改用 `--port 8899`，MCP 使用 `--server http://127.0.0.1:8899`。
+
+启动服务后用 `curl -s http://127.0.0.1:8899/health` 查看 `total_tools_available` 与 `tools_status`。
+
 ## 常用命令
 
 | 命令 | 作用 |
@@ -122,6 +149,11 @@ hexforge-ai/
 │       ├── mcp_tools/         # 151 份逐工具源码
 │       └── http_routes/       # 156 份逐路由源码
 ├── scripts/extract_sources.py # 静态源码索引导出脚本
+├── tools/
+│   ├── install_windows.py     # Windows 工具下载/解压/CLI shim 脚本
+│   ├── install_kali.sh        # Kali/WSL apt + pip 工具链脚本
+│   └── README.md              # 工具补全与验证说明
+├── Dockerfile.kali            # 带 Kali 工具链的后端镜像
 ├── docs/
 │   ├── MCP_TOOLS.md           # MCP 工具与端点索引
 │   ├── HTTP_ROUTES.md         # HTTP 路由与处理函数索引
