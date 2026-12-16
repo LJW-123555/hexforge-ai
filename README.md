@@ -1,16 +1,28 @@
 # HexForge AI
 
-**面向安全测试自动化的 HTTP API 服务端 + MCP 客户端，附完整工具源码索引。**
+[![GitHub stars](https://img.shields.io/github/stars/LJW-123555/hexforge-ai?style=social)](https://github.com/LJW-123555/hexforge-ai/stargazers)
+[![CI](https://github.com/LJW-123555/hexforge-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/LJW-123555/hexforge-ai/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/LJW-123555/hexforge-ai)](https://github.com/LJW-123555/hexforge-ai/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)](pyproject.toml)
 
-HexForge AI 提供完整的 HTTP 服务端、MCP 客户端与工具包装器，并把每一个 MCP 工具、每一条 Flask 路由的源代码单独提取成可直接查看的文件。
+![HexForge AI](assets/banner.svg)
 
-- **151 个 MCP 工具定义**（150 个唯一工具名；`httpx_probe` 在项目中有两次定义）
-- **156 条 HTTP API 路由**（POST 139 / GET 16 / DELETE 1）
-- **448 个函数、44 个类** 的核心服务端；**160 个函数、3 个类** 的 MCP 客户端
-- **307 份逐工具/逐路由源码文件**：[`hexforge/sources/mcp_tools`](hexforge/sources/mcp_tools)（151）与 [`hexforge/sources/http_routes`](hexforge/sources/http_routes)（156）
+**把 AI Agent 变成可执行的安全测试工作台：150 个 MCP 工具 + 156 条 HTTP API 路由，一键部署到 WSL / Docker / Kali。**
+
+[English](README.en.md) · [快速开始](#快速开始) · [部署指南](deploy/README.md) · [提交问题](https://github.com/LJW-123555/hexforge-ai/issues)
+
+HexForge AI 提供完整的 HTTP 服务端、MCP 客户端与工具包装器，覆盖侦察、Web 安全、网络、云、取证、密码与逆向分析，并把每一个 MCP 工具、每一条 Flask 路由的源代码单独提取成可直接查看的文件。
+
+- **150 个 MCP 工具**、**156 条 HTTP API 路由**（POST 139 / GET 16 / DELETE 1）
+- **124 个唯一外部工具命令**的健康检查与真实依赖安装脚本（Windows / WSL / Kali）
+- **307 份逐工具/逐路由源码文件**：[`hexforge/sources/mcp_tools`](hexforge/sources/mcp_tools)（151 定义）与 [`hexforge/sources/http_routes`](hexforge/sources/http_routes)（156）
 - **可检索目录**：`hexforge catalog`、`hexforge show`、[`hexforge/data/catalog.json`](hexforge/data/catalog.json)
+- **部署方式**：本地、WSL、Docker、Kali 虚拟机或远程 SSH；MCP 支持 stdio、SSE、streamable-http
 
-> 定位：这是完整可运行、可安装的实现，不是只包含“目录元数据”的壳项目。两个核心文件与全部提取源码都在仓库与安装包内。外部扫描器/工具需要在目标运行环境中安装对应二进制或 Python 包。
+> 定位：这是完整可运行、可安装的实现，不是只包含“目录元数据”的壳项目。外部扫描器/工具需要在目标运行环境中安装对应二进制或 Python 包——安装脚本已随仓库提供。如果这个项目对你有用，欢迎 Star、Fork 或提交 PR。
+
+**适合谁：** 想把 AI Agent 接上真实安全工具链的工程师、做授权安全测试的团队、学习 MCP 与安全自动化的开发者。
 
 ## 快速开始
 
